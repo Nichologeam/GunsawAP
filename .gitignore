@@ -10,6 +10,9 @@
 *.userosscache
 *.sln.docstates
 
+# GunsawAP's library folder
+lib/
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
