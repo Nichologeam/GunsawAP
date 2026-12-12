@@ -1,7 +1,7 @@
 import math
 
 from BaseClasses import Region
-from .Types import CasualtiesUnknownLocation
+from .Types import GunsawLocation
 from .Locations import location_table, is_valid_location
 from .Options import RandomizeCrafting, Skillsanity
 from .Types import build_recipe_rule
@@ -9,26 +9,30 @@ from typing import TYPE_CHECKING
 from rule_builder.rules import Has, HasAny, HasAnyCount, HasAll, Or, True_, OptionFilter
 
 if TYPE_CHECKING:
-    from . import CasualtiesUnknownWorld
+    from . import GunsawWorld
 
-def create_regions(world: "CasualtiesUnknownWorld"):
+def create_regions(world: "GunsawWorld"):
     menu = create_region(world, "Menu")
-    gravellands = create_region_and_connect(world, "Gravel Lands", "Menu -> Gravel Lands", menu)
-    deepergravellands = create_region_and_connect(world, "Deeper Gravel Lands", "Menu -> Deeper Gravel Lands", menu)
-    drieddesert = create_region_and_connect(world, "Dried Desert", "Menu -> Dried Desert", menu)
-    wasteland = create_region_and_connect(world, "Wasteland", "Menu -> Wasteland", menu)
-    overgrowndepths = create_region_and_connect(world, "Overgrown Depths", "Menu -> Overgrown Depths", menu)
-    if world.options.GoalRequirement.value != 2: # everything past OD doesn't exist on an Escape Overgrown run
-        frozenchasm = create_region_and_connect(world, "Frozen Chasm", "Menu -> Frozen Chasm", menu)
-        fungalpools = create_region_and_connect(world, "Fungal Pools", "Menu -> Fungal Pools", menu)
-        crystalinehollow = create_region_and_connect(world, "Crystaline Hollow", "Menu -> Crystaline Hollow", menu)
-        geothermalvents = create_region_and_connect(world, "Geothermal Vents", "Menu -> Geothermal Vents", menu)
-        wherewemustreach = create_region_and_connect(world, "WHERE WE MUST REACH", "Menu -> WHERE WE MUST REACH", menu)
-        crimsonascent = create_region_and_connect(world, "CRIMSON ASCENT", "Menu -> CRIMSON ASCENT", menu)
+    basictraining = create_region_and_connect(world, "Basic Training", "Menu -> Basic Training", menu)
+    lockbreak = create_region_and_connect(world, "Lock Break", "Menu -> Lock Break", menu)
+    boxcheck = create_region_and_connect(world, "Box Check", "Menu -> Box Check", menu)
+    greenskies = create_region_and_connect(world, "Green Skies", "Menu -> Green Skies", menu)
+    zigzag = create_region_and_connect(world, "Zigzag", "Menu -> Zigzag", menu)
+    downdrops = create_region_and_connect(world, "Downdrops", "Menu -> Downdrops", menu)
+    crushforces = create_region_and_connect(world, "Crush Forces", "Menu -> Crush Forces", menu)
+    mountbasins = create_region_and_connect(world, "Mount Basins", "Menu -> Mount Basins", menu)
+    bluesewers = create_region_and_connect(world, "Blue Sewers", "Menu -> Blue Sewers", menu)
+    weirdtechnology = create_region_and_connect(world, "Weird Technology", "Menu -> Weird Technology", menu)
+    foggywhites = create_region_and_connect(world, "Foggy Whites", "Menu -> Foggy Whites", menu)
+    rooftops = create_region_and_connect(world, "Rooftops", "Menu -> Rooftops", menu)
+    vanishedforts = create_region_and_connect(world, "Vanished Forts", "Menu -> Vanished Forts", menu)
+    acidplants = create_region_and_connect(world, "Acid Plants", "Menu -> Acid Plants", menu)
+    trashcontainment = create_region_and_connect(world, "Trash Containment", "Menu -> Trash Containment", menu)
+    beltdropdown = create_region_and_connect(world, "Belt Dropdown", "Menu -> Belt Dropdown", menu)
     starting_layer = world.options.StartingLayer.value
     world.set_rule(menu, True_())
 
-    entrance = next(e for e in menu.exits if e.name == "Menu -> Gravel Lands")
+    entrance = next(e for e in menu.exits if e.name == "Menu -> Basic Training")
     if world.options.GoalRequirement.value in (2, 4, 5, 6):
         world.set_rule(entrance, True_())
     else:
@@ -124,7 +128,7 @@ def create_regions(world: "CasualtiesUnknownWorld"):
     else:
         world.set_rule(entrance, Has("CRIMSON ASCENT Unlock"))
 
-def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
+def create_region(world: "GunsawWorld", name: str) -> Region:
     if world.options.GoalRequirement.value in (2, 3):
         max_depth = 1500
     elif world.options.GoalRequirement.value in (4, 5, 6):
@@ -241,7 +245,7 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
         if not is_valid_location(world, key):
             continue
 
-        location = CasualtiesUnknownLocation(world.player, key, data.ap_code, reg)
+        location = GunsawLocation(world.player, key, data.ap_code, reg)
         rule = True_()
 
         if key.startswith("Depth Milestone - "):
@@ -593,7 +597,7 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
     world.multiworld.regions.append(reg)
     return reg
 
-def create_region_and_connect(world: "CasualtiesUnknownWorld", name: str, entrancename: str, connected_region: Region) -> Region:
+def create_region_and_connect(world: "GunsawWorld", name: str, entrancename: str, connected_region: Region) -> Region:
     reg: Region = create_region(world, name)
     connected_region.connect(reg, entrancename)
     return reg

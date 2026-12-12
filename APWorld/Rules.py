@@ -3,9 +3,9 @@ from .Options import RandomizeCrafting, Skillsanity
 from rule_builder.rules import CanReachLocation, CanReachRegion, Has, HasAny, OptionFilter
 
 if TYPE_CHECKING:
-    from . import CasualtiesUnknownWorld
+    from . import GunsawWorld
 
-def set_rules(world: "CasualtiesUnknownWorld"):
+def set_rules(world: "GunsawWorld"):
     player = world.player
     options = world.options
     mw = world.multiworld

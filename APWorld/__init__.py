@@ -5,17 +5,17 @@ from Options import OptionError
 
 from .Locations import get_location_names, get_total_locations, moodlesanity_locations
 from .Items import create_item, create_itempool, item_table, filler_items, junk_weights
-from .Options import CasualtiesUnknownOptions, casualties_unknown_option_groups
+from .Options import GunsawOptions, casualties_unknown_option_groups
 from .Regions import create_regions
-from .Types import LayerType, layer_type_to_name, load_recipe_data, CasualtiesUnknownItem, sawian_to_name
+from .Types import LayerType, layer_type_to_name, load_recipe_data, GunsawItem, sawian_to_name
 from .Rules import set_rules
 
-class CasualtiesUnknownWeb(WebWorld):
+class GunsawWeb(WebWorld):
     theme = "Party"
     
     tutorials = [Tutorial(
         "Multiworld Setup Guide",
-        "A guide to setting up Casualties: Unknown for Archipelago."
+        "A guide to setting up Gunsaw for Archipelago."
         "This guide covers single-player, multiworld, and related software.",
         "English",
         "setup_en.md",
@@ -24,7 +24,7 @@ class CasualtiesUnknownWeb(WebWorld):
     )]
     option_groups = casualties_unknown_option_groups
 
-class CasualtiesUnknownWorld(World):
+class GunsawWorld(World):
     """
     Casualtes: Unknown is a difficult and unforgiving cave-exploration survival game.
     Your human captors have tasked you with retrieving a piece of lost cargo on the Target Planet.
@@ -34,8 +34,8 @@ class CasualtiesUnknownWorld(World):
     game = "Gunsaw"
     item_name_to_id = {name: data.ap_code for name, data in item_table.items()}
     location_name_to_id = get_location_names()
-    options_dataclass = CasualtiesUnknownOptions
-    web = CasualtiesUnknownWeb()
+    options_dataclass = GunsawOptions
+    web = GunsawWeb()
     # print("🐀🐀🐀🐀🐀🐀🐀🐀🐀🐀🐀🐀🐀🐀")
 
     def __init__(self, multiworld: "MultiWorld", player: int):
@@ -46,7 +46,7 @@ class CasualtiesUnknownWorld(World):
         goal_depth = self.options.GoalDepth.value
         if goal_depth % 100 != 0:
             rounded = round(goal_depth / 100) * 100
-            print(f"Casualties Unknown: {self.multiworld.player_name[self.player]}'s Goal Depth of {goal_depth} was rounded to {rounded}")
+            print(f"Gunsaw: {self.multiworld.player_name[self.player]}'s Goal Depth of {goal_depth} was rounded to {rounded}")
             self.options.GoalDepth.value = rounded
 
         if self.options.GoalRequirement != 1: # all other goals
@@ -78,7 +78,7 @@ class CasualtiesUnknownWorld(World):
                 self.moodlesanity_excluded_locations.add(short_to_full[short_name])
             else:
                 raise OptionError(f"""
-                ----- Casualties: Unknown -----
+                ----- Gunsaw -----
                 {self.multiworld.player_name[self.player]}'s YAML has an error.
                 Unknown Moodle was added to the Moodlesanity Exclusions List: {name}
                 Change the Moodlesanity Exclusions setting to fix or remove this Moodle.
@@ -93,7 +93,7 @@ class CasualtiesUnknownWorld(World):
 
         starting_layer_name = layer_type_to_name[LayerType(self.options.StartingLayer)]
         if self.options.GoalRequirement.value == 3 and starting_layer_name == "Overgrown Depths Unlock":
-            print("Casualties Unknown: Cannot have a starting layer of Overgrown Depths with the Defeat Elder Thornback goal. Rerandomizing...")
+            print("Gunsaw: Cannot have a starting layer of Overgrown Depths with the Defeat Elder Thornback goal. Rerandomizing...")
             self.options.StartingLayer.value = self.random.choice([i for i in range(1, 10) if i != 5]) # inclusive, exclusive, excludes overgrown
             starting_layer_name = layer_type_to_name[LayerType(self.options.StartingLayer)]
         self.multiworld.push_precollected(create_item(self, starting_layer_name))
@@ -108,7 +108,7 @@ class CasualtiesUnknownWorld(World):
 
         if len(moodle_locations) < 15:
             raise OptionError(f"""
-            ----- Casualties: Unknown -----
+            ----- Gunsaw -----
             {self.multiworld.player_name[self.player]}'s YAML has an error.
             Too many moodles were excluded to build a questboard.
             Remove some Moodles from the Moodlesanity Exclusions setting.
@@ -125,7 +125,7 @@ class CasualtiesUnknownWorld(World):
     def create_items(self) -> list[Item]:
         self.multiworld.itempool += create_itempool(self)
 
-    def create_item(self, name: str) -> CasualtiesUnknownItem:
+    def create_item(self, name: str) -> GunsawItem:
         return Items.create_item(self, name)
     
     def get_filler_item_name(self) -> str:
@@ -183,8 +183,8 @@ class CasualtiesUnknownWorld(World):
         if not slot_data \
             and hasattr(self.multiworld, "re_gen_passthrough") \
             and isinstance(self.multiworld.re_gen_passthrough, dict) \
-            and "Casualties: Unknown" in self.multiworld.re_gen_passthrough:
-                slot_data = self.multiworld.re_gen_passthrough["Casualties: Unknown"]
+            and "Gunsaw" in self.multiworld.re_gen_passthrough:
+                slot_data = self.multiworld.re_gen_passthrough["Gunsaw"]
 
         if not slot_data:
             return None

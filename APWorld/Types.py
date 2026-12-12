@@ -8,11 +8,11 @@ from rule_builder.rules import Has, HasAny, And, Or
 
 rule_cache = {}
 
-class CasualtiesUnknownLocation(Location):
-    game = "Casualties Unknown"
+class GunsawLocation(Location):
+    game = "Gunsaw"
 
-class CasualtiesUnknownItem(Item):
-    game = "Casualties Unknown"
+class GunsawItem(Item):
+    game = "Gunsaw"
 
 class LayerType(IntEnum):
     GravelLands = 1

@@ -1,94 +1,41 @@
 from Options import OptionError
 from BaseClasses import ItemClassification
 
-from .Types import ItemData, LayerType, CasualtiesUnknownItem, layer_type_to_name
+from .Types import ItemData, LayerType, GunsawItem, layer_type_to_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from . import CasualtiesUnknownWorld
+    from . import GunsawWorld
 
-def recipe_items_enabled(world: "CasualtiesUnknownWorld") -> bool:
+def recipe_items_enabled(world: "GunsawWorld") -> bool:
     return bool(world.options.RandomizeRecipes.value)
-def skill_items_enabled(world: "CasualtiesUnknownWorld") -> bool:
+def skill_items_enabled(world: "GunsawWorld") -> bool:
     return bool(world.options.Skillsanity.value)
-def limb_items_enabled(world: "CasualtiesUnknownWorld") -> bool:
+def limb_items_enabled(world: "GunsawWorld") -> bool:
     return bool(world.options.LimbUnlocks.value != 1)
-def questboard_items_enabled(world: "CasualtiesUnknownWorld") -> bool:
+def questboard_items_enabled(world: "GunsawWorld") -> bool:
     return bool(world.options.Moodlesanity.value == 2)
-def sawian_items_enabled(world: "CasualtiesUnknownWorld") -> bool:
+def sawian_items_enabled(world: "GunsawWorld") -> bool:
     return bool(world.options.UnlockSawians.value)
-def minigame_items(world: "CasualtiesUnknownWorld") -> int:
+def minigame_items(world: "GunsawWorld") -> int:
     return int(world.options.RandomizeMinigames.value)
 
-def create_item(world: "CasualtiesUnknownWorld", name: str) -> CasualtiesUnknownItem:
+def create_item(world: "GunsawWorld", name: str) -> GunsawItem:
     item_data = item_table.get(name)
     if not item_data:
         raise Exception(f"create_item: unknown item '{name}'")
     
     classification = item_data.classification
-
-    tutorial_required_items = {
-        "Foliage rope Recipe",
-        "Canvas Recipe",
-        "Foliage bag Recipe",
-        "Ripped dressing Recipe",
-        "Dressing Recipe",
-        "Flimsy knife Recipe",
-        "Wood cube Recipe",
-        "Bio-chem fluid (from Glowplant) Recipe",
-        "Bio-chem fluid (from Lumalgae) Recipe",
-        "Sterilized dressing Recipe",
-        "Antiseptic Recipe",
-        "Machete Recipe",
-        "Scrap panel Recipe",
-        "Scrap cube Recipe",
-        "Crude cleaver Recipe",
-        "Stick Recipe",
-        "Nails Recipe",
-        "Canteen Recipe",
-        "Campfire Recipe",
-        "Firestarter Recipe",
-        "Water Recipe",
-        "Pemmican Recipe",
-        "Fat Recipe",
-        "Mini laser drill Recipe",
-        "Titanium sheet Recipe",
-        "Flexiglass Recipe",
-        "Bundle of wires Recipe",
-        "Circuit board Recipe",
-        "Flashlight Recipe",
-        "Titanium slab Recipe",
-        "Processed copper Recipe",
-        "Scrap tube Recipe",
-        "Lightbulb Recipe",
-        "Small battery Recipe",
-        "Progressive INT",
-        "Progressive STR",
-        "Progressive RES",
-        "AED Minigame",
-        "Manual Defibrilation Minigame",
-        "Dislocation Minigame",
-        "Bandage Minigame"
-    }
-
-    if name in tutorial_required_items and world.options.TrainingLocations.value:
-        classification = ItemClassification.progression
     
-    if (name.endswith(" Recipe") or name == "Progressive INT") and world.options.Craftsanity.value:
-        classification = ItemClassification.progression
-
-    if name == "Brainchip" and world.options.Moodlesanity.value != 1:
-        classification = ItemClassification.progression
-    
-    return CasualtiesUnknownItem(
+    return GunsawItem(
         name=name,
         classification=classification,
         player=world.player,
         code=item_data.ap_code
     )
 
-def create_itempool(world: "CasualtiesUnknownWorld") -> list["CasualtiesUnknownItem"]:
-    pool: list[CasualtiesUnknownItem] = []
+def create_itempool(world: "GunsawWorld") -> list["GunsawItem"]:
+    pool: list[GunsawItem] = []
     player = world.player
 
     locations = list(world.multiworld.get_locations(player))
@@ -175,7 +122,7 @@ def create_itempool(world: "CasualtiesUnknownWorld") -> list["CasualtiesUnknownI
 
     if total_locations < len(pool):
         raise OptionError(f"""
-        ----- Casualties: Unknown -----
+        ----- Gunsaw -----
         {world.multiworld.player_name[world.player]} has more progression items than locations!
         Progression Items: {len(pool)}, Locations: {total_locations}.
         Change your settings to reduce items or increase locations.
