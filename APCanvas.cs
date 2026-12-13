@@ -46,6 +46,8 @@ public class APCanvas : MonoBehaviour
     private static bool ItemProcessing;
     private static GameObject HintNotif;
     private static TMP_Text HintText;
+    private static GameObject TextClient;
+    private static TMP_Text TextClientFeed;
     private static bool HintProcessing;
     private static Queue<string> TextQueue = new Queue<string>();
     private static Queue<string> ItemQueue = new Queue<string>();
@@ -82,8 +84,11 @@ public class APCanvas : MonoBehaviour
         ItemText = ItemNotif.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
         HintNotif = GameObject.Find("APCanvas(Clone)/APCanvas/Hint Notification");
         HintText = HintNotif.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
+        TextClient = GameObject.Find("APCanvas(Clone)/APCanvas/Text Client");
+        TextClientFeed = TextClient.transform.Find("Text Feed/Viewport/Content/Feed Text").gameObject.GetComponent<TMP_Text>();
         versionTag.text = $"Client: {Startup.GunsawAPVersion}";
         StartCoroutine(CycleAPColors());
+        TextClientFeed.text = "";
         if (!File.Exists("ApConnection.txt")) return; // Read saved slot information from file
         var fileText = File.ReadAllText("ApConnection.txt").Replace("\r", "").Split(new char[] { '\n' });
         Ipporttext.text = fileText[0];
@@ -102,17 +107,20 @@ public class APCanvas : MonoBehaviour
         {
             ConnectionBackground.SetActive(true);
             ConnectedBackground.SetActive(false);
+            TextClient.SetActive(false);
             APClientClass.Disconnect();
         }
         else
         {
             ConnectedBackground.SetActive(true);
+            TextClient.SetActive(true);
             ConnectionBackground.SetActive(false);
         }
         if (!ShowMainGUI)
         {
             ConnectedBackground.SetActive(false);
             ConnectedBackground.SetActive(false);
+            TextClient.SetActive(false);
         }
     }
 
@@ -577,7 +585,7 @@ public class APCanvas : MonoBehaviour
     }
     private void LogToTextClient(string message)
     {
-        // log message to text client
+        TextClientFeed.text = TextClientFeed.text + message + "\n";
     }
     public static string ItemDataToPriorityColor(ItemFlags flags)
     {
