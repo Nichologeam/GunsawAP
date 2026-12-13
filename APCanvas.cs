@@ -369,7 +369,7 @@ public class APCanvas : MonoBehaviour
             ItemNotif.SetActive(true);
             AudioClip sound = Resources.Load("sounds/menuGo") as AudioClip;
             Sound.Play(sound, Vector2.zero);
-            yield return new WaitForSecondsRealtime(3);
+            yield return new WaitForSecondsRealtime(4);
             ItemNotif.SetActive(false);
             yield return 0; // one frame of downtime to make it clearer that the next item is a new one
         }
