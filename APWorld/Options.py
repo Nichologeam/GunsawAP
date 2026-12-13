@@ -1,11 +1,11 @@
 from typing import List, Dict
 from dataclasses import dataclass
 from worlds.AutoWorld import PerGameCommonOptions
-from Options import Choice, OptionGroup, Toggle, Range, ItemDict, OptionList, OptionError, StartInventoryPool
+from Options import Choice, OptionGroup, Toggle, Range, ItemDict, OptionError, StartInventoryPool
 
 def create_option_groups() -> List[OptionGroup]:
     option_group_list: List[OptionGroup] = []
-    for name, options in casualties_unknown_option_groups.items():
+    for name, options in gunsaw_option_groups.items():
         option_group_list.append(OptionGroup(name=name, options=options))
 
     return option_group_list
@@ -106,15 +106,14 @@ class Ranksanity(Choice):
     Adds 16 locations per rank.
     """
     display_name = "Ranksanity"
-    option_disabled = 1
-    option_D-rank = 2
-    option_C-rank = 3
-    option_B-rank = 4
-    option_A-rank = 5
-    option_S-rank = 6
-    option_U-rank = 7
-    option_X-rank = 8
-    default = 1
+    option_D_rank = 1
+    option_C_rank = 2
+    option_B_rank = 3
+    option_A_rank = 4
+    option_S_rank = 5
+    option_U_rank = 6
+    option_X_rank = 7
+    default = 4
 
 class Vehiclesanity(Toggle):
     """
@@ -129,8 +128,7 @@ class UnlockSawians(Toggle):
     Turns the ability to play as each Sawian into an item.
     You will always start with one.
 
-    Note: This option does not take into account if you have unlocked the characters legitimately.
-    Enabling this option will give you all Sawians in your vanilla save.
+    Note: Sawians will always be locations regardless of option.
     """
     display_name = "Unlock Sawians"
 
@@ -158,11 +156,9 @@ class TrapPercentage(Range):
 class TrapWeights(ItemWeights):
     """
     Weights of each trap item. To disable all trap items, see the previous option.
-
-    If Unlock Brainchip is set to anything other than Start With, Unchipped Trap is forced off.
     """
     display_name = "Trap Item Weights"
-    valid_keys = ["Depression Trap", "Hearing Loss Trap", "Earthquake Trap", "Reverse Controls Trap", "Sleep Trap", "Unchipped Trap", "Elder Thornback Trap", "Cave Ticks Trap", "Bad Rep Trap", "Disfigured Trap", "Fellow Sawian", "Fragile Items Trap", "Mindwipe Trap", "Pushup Trap", "Temptation Trap", "Trip Trap", "Cheeseburger Trap", "Faulty Chip Trap"]
+    valid_keys = ["Sleep Trap", "Butterfingers Trap", "Abomination Trap"]
     default = {item: 50 for item in valid_keys}
 
 @dataclass
@@ -178,7 +174,7 @@ class GunsawOptions(PerGameCommonOptions):
     TrapWeights:           TrapWeights
     start_inventory_from_pool:StartInventoryPool
 
-casualties_unknown_option_groups = [
+gunsaw_option_groups = [
     OptionGroup("Goal", [GoalRequirement, GivenLevel]),
     OptionGroup("Locations", [Enemysanity, Ranksanity, Vehiclesanity]),
     OptionGroup("Items", [UnlockSawians, StartingSawian]),
