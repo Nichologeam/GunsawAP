@@ -25,6 +25,7 @@ public class APClientClass
     public static List<string> UnlockedLevels = new List<string>();
     public static int selectedGoal;
     public static int goalLevel = -1;
+    public static bool enemysanity = false;
 
     public static string[]? TryConnect(string address, string slot, string? password)
     {
@@ -67,6 +68,8 @@ public class APClientClass
         session = null;
         APCanvas.versionTag.text = $"Client: {Startup.GunsawAPVersion}";
         selectedGoal = 0;
+        goalLevel = -1;
+        enemysanity = false;
         Time.timeScale = 1;
     }
 
@@ -89,6 +92,10 @@ public class APClientClass
                         goalLevel = Convert.ToInt32(level);
                     }
                 }
+            }
+            if (slotdata.TryGetValue("Enemysanity", out var enemy))
+            {
+                enemysanity = Convert.ToBoolean(enemy);
             }
             if (slotdata.TryGetValue("APWorldVersion", out object serverVersion))
             {
@@ -163,7 +170,7 @@ public class APClientClass
                 {
                     default:
                         Startup.Logger.LogWarning($"{item.ItemName} is unhandled!");
-                        APCanvas.EnqueueArchipelagoNotification(item.ItemName + " is unhandled!", 3);
+                        //APCanvas.EnqueueArchipelagoNotification(item.ItemName + " is unhandled!", 3);
                         break;
                 }
             }

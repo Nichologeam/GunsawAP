@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
+using HarmonyLib;
 using System.IO;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ public class Startup : BaseUnityPlugin
     internal static new ManualLogSource Logger;
     public static string GunsawAPVersion = "v0.0.1";
     public static AssetBundle apassets;
+    private static Harmony apHarmony;
     GameObject Handler;
         
     private void Awake()
@@ -23,5 +25,8 @@ public class Startup : BaseUnityPlugin
         var UI = Instantiate(apassets.LoadAsset<GameObject>("APCanvas"));
         DontDestroyOnLoad(UI);
         UI.AddComponent<APCanvas>();
+        apHarmony = new Harmony("nichologeam.cuap.harmony");
+        apHarmony.PatchAll();
+        Logger.LogInfo("Harmony patches applied!");
     }
 }
