@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
-using UnityEngine.UIElements.Collections;
 
 namespace GunsawAP;
 
@@ -23,6 +22,9 @@ public class APClientClass
     private static float reconnectCountdown;
     public static ArchipelagoSession? session;
     public static DeathLinkService? dlService;
+    public static List<string> UnlockedLevels = new List<string>();
+    public static int selectedGoal;
+    public static int goalLevel = -1;
 
     public static string[]? TryConnect(string address, string slot, string? password)
     {
@@ -64,6 +66,7 @@ public class APClientClass
         session?.Socket.DisconnectAsync();
         session = null;
         APCanvas.versionTag.text = $"Client: {Startup.GunsawAPVersion}";
+        selectedGoal = 0;
         Time.timeScale = 1;
     }
 
@@ -72,12 +75,20 @@ public class APClientClass
         slotdata = session!.DataStorage.GetSlotData(session.Players.ActivePlayer.Slot);
         Startup.Logger.LogMessage("Connnected to Archipelago!");
         dlService = session.CreateDeathLinkService();
-        CommandPatch.Console.GetComponent<CommandPatch>().Subscribe();
+        APCanvas.instance.Subscribe();
         if (slotdata != null && session != null)
         {
             if (slotdata.TryGetValue("Goal", out var goal))
             {
-                selectedGoal = Convert.ToInt32(goal);
+                int goalnum = Convert.ToInt32(goal);
+                selectedGoal = goalnum;
+                if (goalnum == 1 || goalnum == 2 || goalnum == 3 || goalnum == 4 || goalnum == 5 || goalnum == 6)
+                {
+                    if (slotdata.TryGetValue("GoalLevel", out var level))
+                    {
+                        goalLevel = Convert.ToInt32(level);
+                    }
+                }
             }
             if (slotdata.TryGetValue("APWorldVersion", out object serverVersion))
             {
@@ -89,11 +100,8 @@ public class APClientClass
                     """;
                 if (!serverVersion.Equals(Startup.GunsawAPVersion))
                 {
-                    string errorMsg = APLocale.Get("verMismatch", APLocale.APLanguageType.Errors);
-                    errorMsg = errorMsg.Replace("<cli>", Startup.CUAPVersion);
-                    errorMsg = errorMsg.Replace("<ser>", $"{serverVersion}");
-                    Startup.Logger.LogWarning($"Server/Client Version Mismatch! Client: {Startup.CUAPVersion}, Server: {serverVersion}!");
-                    APCanvas.EnqueueArchipelagoNotification(errorMsg, 3);
+                    Startup.Logger.LogWarning($"Server/Client Version Mismatch! Client: {Startup.GunsawAPVersion}, Server: {serverVersion}!");
+                    APCanvas.EnqueueArchipelagoNotification($"Server/Client Version Mismatch! Client: {Startup.GunsawAPVersion}, Server: {serverVersion}!", 0);
                 }
             }
         }
@@ -124,7 +132,7 @@ public class APClientClass
             Startup.Logger.LogMessage($"Received {item.ItemName}");
             if (reconnectCountdown <= 0) // countdown has passed
             {
-                string itemColor = CommandPatch.ItemDataToPriorityColor(item.Flags);
+                string itemColor = APCanvas.ItemDataToPriorityColor(item.Flags);
                 if (item.Player == session!.Players.ActivePlayer)
                 {
                     APCanvas.EnqueueArchipelagoNotification($"<color=#EE00EE>You</color> found your <color={itemColor}>{item.ItemName}</color>!", 1);
@@ -136,33 +144,23 @@ public class APClientClass
             }
             bool processed = false;
             // Start with item groups
-            if (item.ItemName.EndsWith(" Trap") || item.ItemName == "Fellow Sawian") // Trap item. Send off to the TrapHandler to deal with.
+            if (item.ItemName.EndsWith(" Trap")) // Trap item. Send off to the TrapHandler to deal with.
             {
                 if (APCanvas.InGame)
                 {
-                    TrapHandler Traps = Startup.GetPlayerBodyObject().GetComponent<TrapHandler>();
-                    Traps.ProcessTraps(item.ItemName, item.Player.Name);
+                    TrapHandler.instance.ProcessTraps(item.ItemName, item.Player.Name);
                 }
                 return;
             }
             if (item.ItemName.EndsWith(" Unlock"))
             {
-                LayerUnlockDictionary.Add(item.ItemName);
+                UnlockedLevels.Add(item.ItemName);
                 processed = true;
             }
             if (!processed)
             {
                 switch (item.ItemName) // then put everything else in a switch statement to make it cleaner
                 {
-                    case "Sawian - Experiment":
-                        if (sawUnlocks) SawianUnlocks.UnlockSawian(0);
-                        break;
-                    case "Sawian - Milky":
-                        if (sawUnlocks) SawianUnlocks.UnlockSawian(1);
-                        break;
-                    case "Sawian - Dune":
-                        if (sawUnlocks) SawianUnlocks.UnlockSawian(2);
-                        break;
                     default:
                         Startup.Logger.LogWarning($"{item.ItemName} is unhandled!");
                         APCanvas.EnqueueArchipelagoNotification(item.ItemName + " is unhandled!", 3);
@@ -187,12 +185,12 @@ public class APClientClass
     {
         try
         {
-            if (WoundView.view.gameObject.activeInHierarchy) // woundview is open (client covers it)
+            if (!APCanvas.InGame)
             {
-                APCanvas.ShowMainGUI = false;
-                APCanvas.ShowSkillTracker = true;
+                APCanvas.ShowMainGUI = true;
+                APCanvas.ShowSkillTracker = false;
             }
-            else if (GameObject.Find("Main Camera/Canvas").transform.Find("PauseMenu").gameObject.activeSelf) // pause menu is open
+            else if (GameObject.Find("GameManager/Canvas").transform.Find("PauseMenu").gameObject.activeSelf) // pause menu is open
             {
                 APCanvas.ShowMainGUI = true;
                 APCanvas.ShowSkillTracker = false;
@@ -200,10 +198,6 @@ public class APClientClass
             else
             {
                 APCanvas.ShowMainGUI = false;
-                APCanvas.ShowSkillTracker = false;
-            }
-            if (WorldGeneration.world.unchippedMode) // player is unchipped
-            {
                 APCanvas.ShowSkillTracker = false;
             }
         }

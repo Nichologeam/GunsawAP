@@ -1,9 +1,18 @@
-﻿using BepInEx;
+﻿using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Enums;
+using Archipelago.MultiClient.Net.MessageLog.Messages;
+using Archipelago.MultiClient.Net.MessageLog.Parts;
+using Archipelago.MultiClient.Net.Packets;
+using BepInEx;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace GunsawAP;
@@ -30,73 +39,53 @@ public class APCanvas : MonoBehaviour
     public TMP_InputField Password;
     public TMP_InputField Slot;
     public Button ConnectButton;
-    private static GameObject TextNotif1;
-    private static TMP_Text Text1;
-    private static GameObject TextNotif2;
-    private static TMP_Text Text2;
-    private static GameObject TextNotif3;
-    private static TMP_Text Text3;
+    private static GameObject TextNotif;
+    private static TMP_Text Text;
     private static GameObject ItemNotif;
     private static TMP_Text ItemText;
     private static bool ItemProcessing;
     private static GameObject HintNotif;
     private static TMP_Text HintText;
     private static bool HintProcessing;
-    private static GameObject ErrorNotif;
-    private static TMP_Text ErrorText;
-    public static TMP_Text versionTag;
-    private static bool ErrorProcessing;
     private static Queue<string> TextQueue = new Queue<string>();
     private static Queue<string> ItemQueue = new Queue<string>();
     private static Queue<string> HintQueue = new Queue<string>();
-    private static Queue<string> ErrorQueue = new Queue<string>();
     public static bool DeathlinkEnabled = false;
     public static TMP_Text Status;
+    public static TMP_Text versionTag;
+    private string LastGotMessage;
+    private ItemSendLogMessage LastGotItemMessage;
+    private HintItemSendLogMessage LastGotHintMessage;
     public static bool InGame
     {
         get
         {
-            var camera = GameObject.Find("Main Camera");
-            return camera != null && camera.GetComponent<PlayerCamera>() != null;
+            return GameObject.Find("GameManager");
         }
     }
 
     private void Start()
     {
         instance = this;
-        ConnectionBackground = GameObject.Find("APCanvas(Clone)/APCanvas/Connection Background"); // containing object for the connection ui
-        ConnectedBackground = GameObject.Find("APCanvas(Clone)/APCanvas/Connected Background"); // containing object for the connected ui
-        TextNotif1 = GameObject.Find("APCanvas(Clone)/APCanvas/PrintJSON Notification 1");
-        Text1 = TextNotif1.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
-        TextNotif2 = GameObject.Find("APCanvas(Clone)/APCanvas/PrintJSON Notification 2");
-        Text2 = TextNotif2.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
-        TextNotif3 = GameObject.Find("APCanvas(Clone)/APCanvas/PrintJSON Notification 3");
-        Text3 = TextNotif3.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
-        Ipporttext = GameObject.Find("APCanvas(Clone)/APCanvas/Connection Background/IPandPort").GetComponent<TMP_InputField>(); // address and port input
-        Slot = GameObject.Find("APCanvas(Clone)/APCanvas/Connection Background/Slot").GetComponent<TMP_InputField>(); // slot name input
-        Password = GameObject.Find("APCanvas(Clone)/APCanvas/Connection Background/Password").GetComponent<TMP_InputField>(); // password input
-        ConnectButton = GameObject.Find("APCanvas(Clone)/APCanvas/Connection Background/Connect").GetComponent<Button>(); // connect to archipelago button
-        Status = GameObject.Find("APCanvas(Clone)/APCanvas/Connected Background/Status").GetComponent<TMP_Text>(); // goal status tracker
-        versionTag = GameObject.Find("APCanvas(Clone)/APCanvas/Version Tag").GetComponent<TMP_Text>();
+        ConnectionBackground = GameObject.Find("APCanvas(Clone)/APCanvas/Disconnected"); // containing object for the disconnected ui
+        ConnectedBackground = GameObject.Find("APCanvas(Clone)/APCanvas/Connected"); // containing object for the connected ui
+        TextNotif = GameObject.Find("APCanvas(Clone)/APCanvas/Text Notification");
+        Text = TextNotif.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
+        Ipporttext = ConnectionBackground.transform.Find("Server").GetComponent<TMP_InputField>(); // address and port input
+        Slot = ConnectionBackground.transform.Find("Slot Name").GetComponent<TMP_InputField>(); // slot name input
+        Password = ConnectionBackground.transform.Find("Password").GetComponent<TMP_InputField>(); // password input
+        ConnectButton = ConnectionBackground.transform.Find("Connect").GetComponent<Button>(); // connect to archipelago button
         ConnectButton.onClick.AddListener(OnConnectPressed); // run connect function when button is pressed
+        Status = ConnectedBackground.transform.Find("Status").GetComponent<TMP_Text>(); // goal status tracker
+        versionTag = GameObject.Find("APCanvas(Clone)/APCanvas/Version Tag").GetComponent<TMP_Text>();
         ItemNotif = GameObject.Find("APCanvas(Clone)/APCanvas/Item Notification");
-        ItemText = GameObject.Find("APCanvas(Clone)/APCanvas/Item Notification/Notification Message").GetComponent<TMP_Text>();
+        ItemText = ItemNotif.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
         HintNotif = GameObject.Find("APCanvas(Clone)/APCanvas/Hint Notification");
-        HintText = GameObject.Find("APCanvas(Clone)/APCanvas/Hint Notification/Notification Message").GetComponent<TMP_Text>();
-        ErrorNotif = GameObject.Find("APCanvas(Clone)/APCanvas/Error Notification");
-        ErrorText = GameObject.Find("APCanvas(Clone)/APCanvas/Error Notification/Notification Message").GetComponent<TMP_Text>();
-        UpdateSkillsanityValues(0, 60);
-        UpdateSkillsanityValues(1, 60);
-        UpdateSkillsanityValues(2, 60);
+        HintText = HintNotif.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
         versionTag.text = $"Client: {Startup.GunsawAPVersion}";
         StartCoroutine(CycleAPColors());
-        ConnectionBackground.transform.Find("Title").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("disconnected", APLocale.APLanguageType.UI);
-        ConnectedBackground.transform.Find("Title").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("connected", APLocale.APLanguageType.UI);
-        ItemNotif.transform.Find("greentext").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("received", APLocale.APLanguageType.UI);
-        HintNotif.transform.Find("yellowtext").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("hint", APLocale.APLanguageType.UI);
-        ErrorNotif.transform.Find("redtext").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("error", APLocale.APLanguageType.UI);
         if (!File.Exists("ApConnection.txt")) return; // Read saved slot information from file
-        var fileText = File.ReadAllText("ApConnection.txt").Replace("\r", "").Split('\n');
+        var fileText = File.ReadAllText("ApConnection.txt").Replace("\r", "").Split(new char[] { '\n' });
         Ipporttext.text = fileText[0];
         Password.text = fileText[1];
         Slot.text = fileText[2];
@@ -137,7 +126,7 @@ public class APCanvas : MonoBehaviour
                 Startup.Logger.LogError("Connection error: No server port was given.");
                 return;
             }
-            var ipPortSplit = Ipporttext.text.Split(':');
+            var ipPortSplit = Ipporttext.text.Split(new char[] { ':' });
             if (!int.TryParse(ipPortSplit[1], out var port))
             {
                 EnqueueArchipelagoNotification($"Connection error: {ipPortSplit[1]} is not a valid port.", 3);
@@ -179,68 +168,137 @@ public class APCanvas : MonoBehaviour
 
     public static void UpdateGUIDescriptions()
     {
-        if (!InGame) return; // you can't see this on the main menu anyway
+        if (!APClientClass.IsConnected()) return;
         switch (APClientClass.selectedGoal)
         {
             case 1:
-                var maxDepth = (300 * APClientClass.DepthExtendersRecieved) + 300;
                 Status.text =
-                    $"""
-                {APLocale.Get("reachDepth1", APLocale.APLanguageType.UI)}
-                {APLocale.Get("reachDepth2", APLocale.APLanguageType.UI)}
-                {APLocale.Get("reachDepth3", APLocale.APLanguageType.UI)}
+                $"""
+                Goal: Complete level {APClientClass.goalLevel}
                 """;
-                Status.text = Status.text.Replace("<gd>", $"{DepthChecks.instance.GoalDepth}m"); // gd for Goal Depth
-                Status.text = Status.text.Replace("<de>", APClientClass.DepthExtendersRecieved.ToString()); // de for Depth Extenders
-                Status.text = Status.text.Replace("<md>", $"{maxDepth}m"); // md for Max Depth
                 break;
             case 2:
                 Status.text =
                 $"""
-                {APLocale.Get("escapeOvergrown1", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown2", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown3", APLocale.APLanguageType.UI)}
+                Goal: U-rank level {APClientClass.goalLevel}
                 """;
-                Status.text = Status.text.Replace("<lu>", APClientClass.DepthExtendersRecieved.ToString()); // lu for Layer Unlocks
-                Status.text = Status.text.Replace("<dl>", LayerLocker.LayerIDToName[APClientClass.DepthExtendersRecieved]).Replace(" Unlock", ""); // dl for Deepest Layer
                 break;
             case 3:
                 Status.text =
                 $"""
-                {APLocale.Get("defeatElder1", APLocale.APLanguageType.UI)}
-                {APLocale.Get("defeatElder2", APLocale.APLanguageType.UI)}
+                Goal: X-rank level {APClientClass.goalLevel}
                 """;
-                Status.text = Status.text.Replace("<ou>", APClientClass.LayerUnlockDictionary.Contains("Overgrown Depths Unlock") ? "Unlocked" : "Locked"); // ou for Overgrown Unlocked
                 break;
             case 4:
                 Status.text =
                 $"""
-                {APLocale.Get("completeAscent", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown2", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown3", APLocale.APLanguageType.UI)}
+                Goal: Complete level {APClientClass.goalLevel}
+                Sawians: 0/14
                 """;
-                Status.text = Status.text.Replace("<lu>", APClientClass.DepthExtendersRecieved.ToString()); // lu for Layer Unlocks
-                Status.text = Status.text.Replace("<dl>", LayerLocker.LayerIDToName[APClientClass.DepthExtendersRecieved]).Replace(" Unlock", ""); // dl for Deepest Layer
                 break;
             case 5:
                 Status.text =
                 $"""
-                {APLocale.Get("escapeContainment", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown2", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown3", APLocale.APLanguageType.UI)}
+                Goal: U-rank level {APClientClass.goalLevel}
+                Sawians: 0/14
                 """;
-                Status.text = Status.text.Replace("<lu>", APClientClass.DepthExtendersRecieved.ToString()); // lu for Layer Unlocks
-                Status.text = Status.text.Replace("<dl>", LayerLocker.LayerIDToName[APClientClass.DepthExtendersRecieved]).Replace(" Unlock", ""); // dl for Deepest Layer
                 break;
             case 6:
                 Status.text =
                 $"""
-                {APLocale.Get("M.E.R.C.", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown2", APLocale.APLanguageType.UI)}
-                {APLocale.Get("escapeOvergrown3", APLocale.APLanguageType.UI)}
+                Goal: X-rank level {APClientClass.goalLevel}
+                Sawians: 0/14
                 """;
-                Status.text = Status.text.Replace("<lu>", APClientClass.DepthExtendersRecieved.ToString()); // lu for Layer Unlocks
-                Status.text = Status.text.Replace("<dl>", LayerLocker.LayerIDToName[APClientClass.DepthExtendersRecieved]).Replace(" Unlock", ""); // dl for Deepest Layer
+                break;
+            case 7:
+                Status.text =
+                $"""
+                Goal: Complete levels 1-14
+                Completed: 0
+                """;
+                break;
+            case 8:
+                Status.text =
+                $"""
+                Goal: U-rank levels 1-14
+                Completed: 0
+                """;
+                break;
+            case 9:
+                Status.text =
+                $"""
+                Goal: X-rank levels 1-14
+                Completed: 0
+                """;
+                break;
+            case 10:
+                Status.text =
+                $"""
+                Goal: Complete levels 1-14
+                Sawians: 0/14
+                Completed: 0
+                """;
+                break;
+            case 11:
+                Status.text =
+                $"""
+                Goal: U-rank levels 1-14
+                Sawians: 0/14
+                Completed: 0
+                """;
+                break;
+            case 12:
+                Status.text =
+                $"""
+                Goal: X-rank levels 1-14
+                Sawians: 0/14
+                Completed: 0
+                """;
+                break;
+            case 13:
+                Status.text =
+                $"""
+                Goal: Complete levels 1-16
+                Completed: 0
+                """;
+                break;
+            case 14:
+                Status.text =
+                $"""
+                Goal: U-rank levels 1-16
+                Completed: 0
+                """;
+                break;
+            case 15:
+                Status.text =
+                $"""
+                Goal: X-rank levels 1-16
+                Completed: 0
+                """;
+                break;
+            case 16:
+                Status.text =
+                $"""
+                Goal: Complete levels 1-16
+                Sawians: 0/14
+                Completed: 0
+                """;
+                break;
+            case 17:
+                Status.text =
+                $"""
+                Goal: U-rank levels 1-16
+                Sawians: 0/14
+                Completed: 0
+                """;
+                break;
+            case 18:
+                Status.text =
+                $"""
+                Goal: X-rank levels 1-16
+                Sawians: 0/14
+                Completed: 0
+                """;
                 break;
             default:
                 Startup.Logger.LogError($"Incorrect goal number ({APClientClass.selectedGoal})");
@@ -249,7 +307,7 @@ public class APCanvas : MonoBehaviour
     }
     public static void EnqueueArchipelagoNotification(string text, int severity)
     {
-        if (ThreadingHelper.Instance == null) // V5.0.2 causes BepInEx's bootstrapper to fail creating this, so we'll do it ourselves.
+        if (ThreadingHelper.Instance == null) // should only be an issue in C:U, but it's a good failsafe to have
         {
             Startup.Logger.LogWarning("BepInEx.ThreadingHelper is null. Recreating...");
             var threadingHelperType = typeof(ThreadingHelper);
@@ -279,12 +337,7 @@ public class APCanvas : MonoBehaviour
                 }
                 break;
             case 3:
-                ErrorQueue.Enqueue(text);
-                if (!ErrorProcessing)
-                {
-                    ErrorProcessing = true;
-                    ThreadingHelper.Instance.StartSyncInvoke(() => instance.StartCoroutine(ProcessErrorQueue()));
-                }
+                Debug.LogError($"GunsawAP Error!\n\n{text}"); // Gunsaw has a custom error handler that will catch this. No need for custom onscreen text displays.
                 break;
         }
     }
@@ -293,31 +346,11 @@ public class APCanvas : MonoBehaviour
     {
         while (TextQueue.Count > 0)
         {
-            if (!TextNotif1.activeSelf)
-            {
-                TextNotif1.SetActive(true);
-                Text1.text = TextQueue.Dequeue();
-                yield return new WaitForSecondsRealtime(5);
-                TextNotif1.SetActive(false);
-                yield return 0; // one frame of downtime to make it clearer that the next notification is a new one
-            }
-            else if (!TextNotif2.activeSelf)
-            {
-                TextNotif2.SetActive(true);
-                Text2.text = TextQueue.Dequeue();
-                yield return new WaitForSecondsRealtime(5);
-                TextNotif2.SetActive(false);
-                yield return 0; // one frame of downtime to make it clearer that the next notification is a new one
-            }
-            else if (!TextNotif3.activeSelf)
-            {
-                TextNotif3.SetActive(true);
-                Text3.text = TextQueue.Dequeue();
-                yield return new WaitForSecondsRealtime(5);
-                TextNotif3.SetActive(false);
-                yield return 0; // one frame of downtime to make it clearer that the next notification is a new one
-            }
-            yield return null;
+            Text.text = TextQueue.Dequeue();
+            TextNotif.SetActive(true);
+            yield return new WaitForSecondsRealtime(5);
+            TextNotif.SetActive(false);
+            yield return 0; // one frame of downtime to make it clearer that the next notification is a new one
         }
     }
     private static IEnumerator ProcessItemQueue()
@@ -326,7 +359,8 @@ public class APCanvas : MonoBehaviour
         {
             ItemText.text = ItemQueue.Dequeue();
             ItemNotif.SetActive(true);
-            Sound.Play("warning", Vector2.zero, true, false, null, 1.2f, 1f, false, false);
+            AudioClip sound = Resources.Load("sounds/menuGo") as AudioClip;
+            Sound.Play(sound, Vector2.zero);
             yield return new WaitForSecondsRealtime(3);
             ItemNotif.SetActive(false);
             yield return 0; // one frame of downtime to make it clearer that the next item is a new one
@@ -339,36 +373,233 @@ public class APCanvas : MonoBehaviour
         {
             HintText.text = HintQueue.Dequeue();
             HintNotif.SetActive(true);
-            Sound.Play("shuttleNotice", Vector2.zero, true, false, null, 0.6f, 1f, false, false);
+            AudioClip sound = Resources.Load("sounds/buttonClick") as AudioClip;
+            Sound.Play(sound, Vector2.zero);
             yield return new WaitForSecondsRealtime(5);
             HintNotif.SetActive(false);
             yield return 0; // one frame of downtime to make it clearer that the next hint is a new one
         }
         HintProcessing = false;
     }
-    private static IEnumerator ProcessErrorQueue()
+
+    public void Subscribe()
     {
-        while (ErrorQueue.Count > 0)
+        ArchipelagoSession Client = APClientClass.session;
+        if (Client is not null)
         {
-            ErrorText.text = ErrorQueue.Dequeue();
-            ErrorNotif.SetActive(true);
-            yield return new WaitForSecondsRealtime(10);
-            ErrorNotif.SetActive(false);
-            yield return 0; // one frame of downtime to make it clearer that the next error is a new one
+            Client.MessageLog.OnMessageReceived += message =>
+            {
+                switch (message)
+                {
+                    case HintItemSendLogMessage hint:
+                        PrintHintJSON(hint);
+                        break;
+
+                    case ItemSendLogMessage item:
+                        PrintItemJSON(item);
+                        break;
+
+                    case CountdownLogMessage countdown:
+                        if (countdown.RemainingSeconds > 0)
+                        {
+                            LogToTextClient("Countdown: " + countdown.RemainingSeconds);
+                        }
+                        else // countdown is 0, which means server just said GO (but the server just sends '0')
+                        {
+                            LogToTextClient("Countdown: GO!");
+                        }
+                        break;
+
+                    case JoinLogMessage join:
+                        if (join.Player.Game == "Archipelago") // unsure if this will actually trigger at runtime...
+                        {
+                            EnqueueArchipelagoNotification($"<color=#00FF00>{join.Player.Alias} is now spectating.</color>", 0);
+                        }
+                        string verb;
+                        if (join.Tags.Contains("TextOnly"))
+                        {
+                            verb = "viewing";
+                        }
+                        else if (join.Tags.Contains("Tracker") || join.Tags.Contains("PopTracker"))
+                        {
+                            verb = "tracking";
+                        }
+                        else if (join.Tags.Contains("HintGame"))
+                        {
+                            verb = "hinting";
+                        }
+                        else
+                        {
+                            verb = "playing";
+                        }
+                        EnqueueArchipelagoNotification($"<color=#00FF00>{join.Player.Alias} joined</color> {verb} {join.Player.Game}.<br>[{string.Join(", ", join.Tags)}]", 0);
+                        break;
+
+                    case LeaveLogMessage leave:
+                        EnqueueArchipelagoNotification($"<color=#FF0000>{leave.Player.Alias} left.</color>", 0);
+                        break;
+
+                    case GoalLogMessage goal:
+                        EnqueueArchipelagoNotification($"{goal.Player.Alias} has goaled!", 0);
+                        break;
+
+                    case ChatLogMessage chat:
+                        ThreadingHelper.Instance.StartSyncInvoke(() => PrintChatMessage(chat)); // must be on the main thread to prevent race conditons and hard crashes
+                        break;
+
+                    default:
+                        PrintPlainJSON(message);
+                        break;
+                }
+            };
+            Client.Socket.PacketReceived += packet =>
+            {
+                switch (packet)
+                {
+                    case RoomUpdatePacket update:
+                        PrintRoomUpdate(update);
+                        break;
+                }
+            };
         }
-        ErrorProcessing = false;
     }
 
-    public static void ChangeLanguage()
+    private void PrintPlainJSON(LogMessage message)
     {
-        if (instance == null)
+        if (LastGotMessage == message.ToString()) { return; } // avoids spam
+        LogToTextClient(message.ToString());
+        EnqueueArchipelagoNotification(message.ToString(), 0);
+        LastGotMessage = message.ToString();
+    }
+    private async void PrintChatMessage(ChatLogMessage message)
+    {
+        LogToTextClient(message.ToString());
+        if (message.Message.StartsWith("!"))
         {
-            return;
+            return; // command. don't bother processing this message at all
         }
-        instance.ConnectionBackground.transform.Find("Title").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("disconnected", APLocale.APLanguageType.UI);
-        instance.ConnectedBackground.transform.Find("Title").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("connected", APLocale.APLanguageType.UI);
-        ItemNotif.transform.Find("greentext").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("received", APLocale.APLanguageType.UI);
-        HintNotif.transform.Find("yellowtext").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("hint", APLocale.APLanguageType.UI);
-        ErrorNotif.transform.Find("redtext").gameObject.GetComponent<TMP_Text>().text = APLocale.Get("error", APLocale.APLanguageType.UI);
+        EnqueueArchipelagoNotification(message.ToString(), 0);
+    }
+    private void PrintItemJSON(ItemSendLogMessage message)
+    {
+        if (LastGotItemMessage == message) return;
+        LastGotItemMessage = message;
+        if (message.Item.LocationName == "Cheat Console") return; // cheated in item.
+        string constructedMessage = "";
+        var itemColor = ItemDataToPriorityColor(message.Item.Flags);
+        if (message.Receiver != message.Sender) // not a local item
+        {
+            if (message.IsSenderTheActivePlayer)
+            {
+                constructedMessage = $"<color=#EE00EE>You</color> sent <color={itemColor}>{message.Item.ItemName}</color> to <color=#FAFAD2>{message.Receiver}</color> (<color=#00FF7F>{message.Item.LocationName}</color>)";
+            }
+            else if (message.IsReceiverTheActivePlayer)
+            {
+                constructedMessage = $"<color=#FAFAD2>{message.Item.Player}</color> sent <color={itemColor}>{message.Item.ItemName}</color> to <color=#EE00EE>You</color> (<color=#00FF7F>{message.Item.LocationName}</color>)";
+            }
+            else // two unrelated players, neither gunsaw
+            {
+                constructedMessage = $"<color=#FAFAD2>{message.Item.Player}</color> sent <color={itemColor}>{message.Item.ItemName}</color> to <color=#FAFAD2>{message.Receiver}</color> (<color=#00FF7F>{message.Item.LocationName}</color>)";
+            }
+        }
+        else if (message.Sender == message.Receiver) // player found their own item
+        {
+            constructedMessage = message.IsReceiverTheActivePlayer
+                ? $"<color=#EE00EE>You</color> found your <color={itemColor}>{message.Item.ItemName}</color> (<color=#00FF7F>{message.Item.LocationName}</color>)" // true (it is the gunsaw player)
+                : $"<color=#FAFAD2>{message.Receiver}</color> found their <color={itemColor}>{message.Item.ItemName}</color> (<color=#00FF7F>{message.Item.LocationName}</color>)"; // false (it's someone else)
+        }
+        LogToTextClient(constructedMessage);
+    }
+    private void PrintHintJSON(HintItemSendLogMessage hint)
+    {
+        if (LastGotHintMessage == hint || hint.IsFound == true) return; // don't show found hints (less clutter)
+        LastGotHintMessage = hint;
+        var itemColor = ItemDataToPriorityColor(hint.Item.Flags);
+        string constructedMessage = "";
+        if (hint.IsReceiverTheActivePlayer)
+        {
+            if (hint.IsSenderTheActivePlayer) // gunsaw item in gunsaw world (still not barbie)
+            {
+                constructedMessage = $"<color=#EE00EE>Your</color> <color={itemColor}>{hint.Item.ItemName}</color> is at <color=#00FF7F>{hint.Item.LocationName}</color>";
+            }
+            else // gunsaw item in other world
+            {
+                constructedMessage = $"<color=#EE00EE>Your</color> <color={itemColor}>{hint.Item.ItemName}</color> is at <color=#FAFAD2>{hint.Sender}</color>'s <color=#00FF7F>{hint.Item.LocationName}</color>";
+            }
+        }
+        else if (hint.IsSenderTheActivePlayer) // other item in gunsaw world
+        {
+            constructedMessage = $"<color=#FAFAD2>{hint.Receiver}</color>'s <color={itemColor}>{hint.Item.ItemName}</color> is at <color=#00FF7F>{hint.Item.LocationName}</color>";
+        }
+        foreach (MessagePart part in hint.Parts)
+        {
+            if (part is EntranceMessagePart && !part.Text.IsNullOrWhiteSpace())
+            {
+                constructedMessage = $"{constructedMessage} at <color=#6D8BE8>{part.Text}</color>";
+            }
+        }
+        LogToTextClient(constructedMessage);
+        EnqueueArchipelagoNotification(constructedMessage, 2);
+    }
+    private void PrintRoomUpdate(RoomUpdatePacket update) // RoomUpdate packets only contain the information that was actually changed. The rest is null.
+    {
+        ArchipelagoSession Client = APClientClass.session;
+        if (update.Password is bool password) // Right now, Archipelago doesn't send a RoomUpdate packet if a password is added, so this code will never trigger
+        {
+            if (password)
+            {
+                LogToTextClient($"<color=#FFFF00>The Archipelago room you are connected to is now password protected.</color>");
+                LogToTextClient($"<color=#FFFF00>For security, the client does not know the password. Ask the host if you don't know what it is.</color>");
+            }
+            else
+            {
+                LogToTextClient($"<color=#FF0000>The Archipelago room you are connected to is no longer password protected.</color>");
+            }
+        }
+        if (update.HintCostPercentage is int newCost)
+        {
+            int currentPoints = Client.RoomState.HintPoints;
+            int totalLocationPoints = Client.Locations.AllLocations.Count * Client.RoomState.LocationCheckPoints;
+            int hintCost = totalLocationPoints * newCost / 100;
+            string affordableHints = hintCost > 0 ? $"{currentPoints / hintCost}" : "infinite";
+            LogToTextClient($"<color=#FFFF00>The Archipelago room you are connected to has updated its hint percentage to {newCost}%.</color>");
+            LogToTextClient($"<color=#FFFF00>With your current {currentPoints} hint points, you can afford {affordableHints} hints.</color>");
+        }
+        if (update.LocationCheckPoints is int newPoints)
+        {
+            int currentPoints = Client.RoomState.HintPoints;
+            int totalLocationPoints = Client.Locations.AllLocations.Count * newPoints;
+            int hintCost = totalLocationPoints * Client.RoomState.HintCostPercentage / 100;
+            string affordableHints = hintCost > 0 ? $"{currentPoints / hintCost}" : "infinite";
+            LogToTextClient($"<color=#FFFF00>The Archipelago room you are connected to has updated its hint percentage to {newPoints}%.</color>");
+            LogToTextClient($"<color=#FFFF00>With your current {currentPoints} hint points, you can afford {affordableHints} hints.</color>");
+        }
+    }
+    private void LogToTextClient(string message)
+    {
+        // log message to text client
+    }
+    public static string ItemDataToPriorityColor(ItemFlags flags)
+    {
+        var itemColor = "#00EEEE"; // default to filler color (cyan)
+        // a switch statement would be better here, but it would't support items with more than one tag
+        if (flags.HasFlag(ItemFlags.Advancement) && flags.HasFlag(ItemFlags.NeverExclude))
+        {
+            itemColor = "#FFD700"; // gold (proguseful)
+            // This color technically isn't an official AP color, but it's common inside other games
+        }
+        else if (flags.HasFlag(ItemFlags.Trap))
+        {
+            itemColor = "#FA8072"; // salmon (trap)
+        }
+        else if (flags.HasFlag(ItemFlags.Advancement))
+        {
+            itemColor = "#AF99EF"; // plum (progression)
+        }
+        else if (flags.HasFlag(ItemFlags.NeverExclude))
+        {
+            itemColor = "#6D8BE8"; // slateblue (useful)
+        }
+        return itemColor;
     }
 }
