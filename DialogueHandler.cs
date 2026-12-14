@@ -44,8 +44,7 @@ class SwitchCharacterDialogueCreator
     static void Postfix(GameManager __instance)
     {
         GameObject head = PlayerScript.player.bodyScript.gameObject.transform.Find("Limbs/Head").gameObject;
-        Chatter chatter;
-        chatter = head.AddComponent<Chatter>();
+        Chatter chatter = head.AddComponent<Chatter>();
         chatter.TextPrefab = SpeciesToTextPrefab.Get(PlayerScript.player.bodyScript.speciesName);
         DialogueHander.currentChatter = chatter;
     }
