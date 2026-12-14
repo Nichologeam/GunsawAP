@@ -28,5 +28,6 @@ public class Startup : BaseUnityPlugin
         apHarmony = new Harmony("nichologeam.cuap.harmony");
         apHarmony.PatchAll();
         Logger.LogInfo("Harmony patches applied!");
+        PlayerPrefs.SetInt("progress", 16); // unlock all levels
     }
 }
