@@ -12,7 +12,6 @@ using System.Linq;
 using System.Reflection;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace GunsawAP;
@@ -47,6 +46,7 @@ public class APCanvas : MonoBehaviour
     private static GameObject HintNotif;
     private static TMP_Text HintText;
     private static GameObject TextClient;
+    private static ScrollRect TextScroll;
     private static TMP_Text TextClientFeed;
     private static bool HintProcessing;
     private static Queue<string> TextQueue = new Queue<string>();
@@ -85,7 +85,8 @@ public class APCanvas : MonoBehaviour
         HintNotif = GameObject.Find("APCanvas(Clone)/APCanvas/Hint Notification");
         HintText = HintNotif.transform.Find("Message").gameObject.GetComponent<TMP_Text>();
         TextClient = GameObject.Find("APCanvas(Clone)/APCanvas/Text Client");
-        TextClientFeed = TextClient.transform.Find("Text Feed/Viewport/Content/Feed Text").gameObject.GetComponent<TMP_Text>();
+        TextScroll = TextClient.transform.Find("Text Feed").GetComponent<ScrollRect>();
+        TextClientFeed = TextClient.transform.Find("Text Feed/Viewport/Content").gameObject.GetComponent<TMP_Text>();
         versionTag.text = $"Client: {Startup.GunsawAPVersion}";
         StartCoroutine(CycleAPColors());
         TextClientFeed.text = "";
@@ -586,6 +587,7 @@ public class APCanvas : MonoBehaviour
     private void LogToTextClient(string message)
     {
         TextClientFeed.text = TextClientFeed.text + message + "\n";
+        ThreadingHelper.Instance!.StartSyncInvoke(() => TextScroll.verticalNormalizedPosition = 0);
     }
     public static string ItemDataToPriorityColor(ItemFlags flags)
     {
