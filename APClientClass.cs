@@ -42,7 +42,7 @@ public class APClientClass
             if (password.IsNullOrWhiteSpace()) password = null;
             session = ArchipelagoSessionFactory.CreateSession(address);
             session!.Items.ItemReceived += (item) => ThreadingHelper.Instance!.StartSyncInvoke(() => ProcessItem(item)); // this has to be run on main thread or unity will hard crash
-            var loginResult = session.TryConnectAndLogin("Gunsaw", slot, ItemsHandlingFlags.AllItems, new Version(0, 6, 7), password: password, requestSlotData: true);
+            var loginResult = session.TryConnectAndLogin("Gunsaw", slot, ItemsHandlingFlags.AllItems, new Version(0, 6, 8), password: password, requestSlotData: true);
             if (loginResult is LoginFailure failure)
             {
                 Disconnect();
@@ -196,23 +196,19 @@ public class APClientClass
             if (!APCanvas.InGame)
             {
                 APCanvas.ShowMainGUI = true;
-                APCanvas.ShowSkillTracker = false;
             }
             else if (GameObject.Find("GameManager/Canvas").transform.Find("PauseMenu").gameObject.activeSelf) // pause menu is open
             {
                 APCanvas.ShowMainGUI = true;
-                APCanvas.ShowSkillTracker = false;
             }
             else
             {
                 APCanvas.ShowMainGUI = false;
-                APCanvas.ShowSkillTracker = false;
             }
         }
         catch
         {
             APCanvas.ShowMainGUI = false; // default false
-            APCanvas.ShowSkillTracker = false;
         }
         APCanvas.UpdateGUIDescriptions();
         if (session is null) return;

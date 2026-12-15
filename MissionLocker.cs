@@ -1,7 +1,5 @@
 ﻿using HarmonyLib;
 using System.Collections.Generic;
-using System.Diagnostics;
-using UnityEngine;
 
 namespace GunsawAP;
 

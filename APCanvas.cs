@@ -20,8 +20,6 @@ public class APCanvas : MonoBehaviour
 {
     public static APCanvas instance;
     public static bool ShowMainGUI = true;
-    public static bool ShowSkillTracker = false;
-    public static bool skillsanityEnabled = false;
     public static string coloredAPText = "Archipelago";
     private readonly Color[] APTextColors = new Color[] // stores the Archipelago logo colors as Color32
     {// (too lazy to do proper conversion, so it's just the raw hex from the TMP <color> tags)
