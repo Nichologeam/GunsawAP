@@ -113,7 +113,7 @@ class Ranksanity(Choice):
     option_S_rank = 5
     option_U_rank = 6
     option_X_rank = 7
-    default = 4
+    default = 1
 
 class Vehiclesanity(Toggle):
     """
