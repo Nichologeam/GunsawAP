@@ -70,6 +70,7 @@ public class APClientClass
         selectedGoal = 0;
         goalLevel = -1;
         enemysanity = false;
+        UnlockedLevels.Clear();
         Time.timeScale = 1;
     }
 
