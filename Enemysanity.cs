@@ -91,7 +91,7 @@ class EnemysanityBodyDeathPatch
         {"campaign5_BaseEnemy (13)", 51623079}, // Zigzag - Big Room First Floor Experiment 1
         {"campaign5_MilkyEnemy (3)", 51623080}, // Zigzag - Big Room First Floor Milky
         {"campaign5_OrangeEnemy (5)", 51623081}, // Zigzag - Big Room Second Floor Orange
-        {"campaign5_BasicEnemy (14)", 51623082}, // Zigzag - Big Room First Floor Experiment 2
+        {"campaign5_BaseEnemy (14)", 51623082}, // Zigzag - Big Room First Floor Experiment 2
     };
     static void Prefix(BodyScript __instance)
     {
