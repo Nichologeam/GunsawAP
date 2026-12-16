@@ -92,7 +92,7 @@ def create_region(world: "GunsawWorld", name: str) -> Region:
         location = GunsawLocation(world.player, key, data.ap_code, reg)
         rule = True_()
 
-        if key in ("Basic Training - A-Rank", "Basic Training - U-Rank", "Basic Training - X-Rank"):
+        if key in ("Basic Training - Focus Tutorial Experiment", "Basic Training - Health Tutorial Experiment", "Basic Training - Weapon Types Tutorial Experiment", "Basic Training - After Swimming Tutorial Experiment", "Basic Training - Completion", "Basic Training - D-Rank", "Basic Training - C-Rank", "Basic Training - B-Rank", "Basic Training - A-Rank", "Basic Training - U-Rank", "Basic Training - X-Rank"):
             rule = Has("Telekenesis")
 
         world.set_rule(location, rule)
