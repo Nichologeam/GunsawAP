@@ -220,10 +220,36 @@ public class APClientClass
                 SawianUnlocks.SetSwapability();
                 processed = true;
             }
+            if (item.ItemName.EndsWith(" ammo"))
+            {
+                if (APCanvas.InGame)
+                {
+                    BodyScript player = PlayerScript.player.bodyScript;
+                    switch (item.ItemName)
+                    {
+                        case "Mini ammo":
+                            player.ammoAmount[0] += 50;
+                            break;
+                        case "Normal ammo":
+                            player.ammoAmount[1] += 30;
+                            break;
+                        case "Heavy ammo":
+                            player.ammoAmount[2] += 10;
+                            break;
+                        case "Dynamite ammo":
+                            player.ammoAmount[4] += 3;
+                            break;
+                    }
+                }
+                return;
+            }
             if (!processed)
             {
                 switch (item.ItemName) // then put everything else in a switch statement to make it cleaner
                 {
+                    case "Extra Swap Charge":
+                        if (GameManager.main) GameManager.main.swapAmount++; // TODO: don't let this go above maximum amount of "Progressive Swap Charge" items received
+                        break;
                     default:
                         Startup.Logger.LogWarning($"{item.ItemName} is unhandled!");
                         //APCanvas.EnqueueArchipelagoNotification(item.ItemName + " is unhandled!", 3);
