@@ -92,6 +92,105 @@ class EnemysanityBodyDeathPatch
         {"campaign5_MilkyEnemy (3)", 51623080}, // Zigzag - Big Room First Floor Milky
         {"campaign5_OrangeEnemy (5)", 51623081}, // Zigzag - Big Room Second Floor Orange
         {"campaign5_BaseEnemy (14)", 51623082}, // Zigzag - Big Room First Floor Experiment 2
+        {"campaign6_OrangeEnemy", 51623083}, // Downdrops - Lock A Hallway Orange
+        {"campaign6_MilkyEnemy", 51623084}, // Downdrops - Lock A Hallway Milky
+        {"campaign6_BaseEnemy", 51623085}, // Downdrops - Lock A Hallway Experiment
+        {"campaign6_BaseEnemy (1)", 51623086}, // Downdrops - Lock A Lower Experiment 1
+        {"campaign6_BaseEnemy (2)", 51623087}, // Downdrops - Lock A Lower Experiment 2
+        {"campaign6_OrangeEnemy (1)", 51623088}, // Downdrops - Lock A Upper Orange
+        {"campaign6_BaseEnemy (3)", 51623089}, // Downdrops - Lock A Upper Experiment 1
+        {"campaign6_BaseEnemy (4)", 51623090}, // Downdrops - Lock A Upper Experiment 2
+        {"campaign6_OrangeEnemy (2)", 51623091}, // Downdrops - Lock A Lower Orange
+        {"campaign6_OrangeEnemy (3)", 51623092}, // Downdrops - GARBAGE Orange
+        {"campaign6_BaseEnemy (6)", 51623093}, // Downdrops - CREATURES Experiment 1
+        {"campaign6_BaseEnemy (7)", 51623094}, // Downdrops - CREATURES Experiment 2
+        {"campaign6_MilkyEnemy (1)", 51623095}, // Downdrops - Final Hallway Milky 1
+        {"campaign6_BaseEnemy (8)", 51623096}, // Downdrops - Final Hallway Experiment 1
+        {"campaign6_OrangeEnemy (4)", 51623097}, // Downdrops - Final Hallway Orange 1
+        {"campaign6_BaseEnemy (9)", 51623098}, // Downdrops - Final Hallway Experiment 2
+        {"campaign6_OrangeEnemy (5)", 51623099}, // Downdrops - Final Hallway Orange 2
+        {"campaign6_MilkyEnemy (2)", 51623100}, // Downdrops - Final Hallway Milky 2
+        {"campaign6_BaseEnemy (10)", 51623101}, // Downdrops - Rising Elevator Experiment
+        {"campaign6_OrangeEnemy (6)", 51623102}, // Downdrops - Rising Elevator Orange 1
+        {"campaign6_MilkyEnemy (3)", 51623103}, // Downdrops - Rising Elevator Milky
+        {"campaign6_OrangeEnemy (7)", 51623104}, // Downdrops - Rising Elevator Orange 2
+        {"campaign7_BaseEnemy (1)", 51623105}, // Crush Forces - Outside Experiment
+        {"campaign7_BaseEnemy", 51623106}, // Crush Forces - Entrance Hallway Experiment
+        {"campaign7_OrangeEnemy", 51623107}, // Crush Forces - Crushers Upper Left Orange
+        {"campaign7_BaseEnemy (2)", 51623108}, // Crush Forces - Crushers Lower Right Experiment
+        {"campaign7_LeapyEnemy (1)", 51623109}, // Crush Forces - Curshers Lower Left Leapy
+        {"campaign7_LeapyEnemy", 51623110}, // Crush Forces - Door A Leapy
+        {"campaign7_MilkyEnemy", 51623111}, // Crush Forces - Door A Milky
+        {"campaign7_OrangeEnemy (1)", 51623112}, // Crush Forces - Door B Orange
+        {"campaign7_OrangeEnemy (2)", 51623113}, // Crush Forces - Door A Orange
+        {"campaign7_BaseEnemy (4)", 51623114}, // Crush Forces - Door A Experiment
+        {"campaign7_LeapyEnemy (2)", 51623115}, // Crush Forces - Elevator Top Leapy
+        {"campaign7_MilkyEnemy (1)", 51623116}, // Crush Forces - Zigzag Fifth Floor Milky
+        {"campaign7_OrangeEnemy (3)", 51623117}, // Crush Forces - Zigzag Fifth Floor Orange
+        {"campaign7_BaseEnemy (5)", 51623118}, // Crush Forces - Zigzag Fifth Floor Experiment
+        {"campaign7_OrangeEnemy (4)", 51623119}, // Crush Forces - Zigzag Fourth Floor Orange
+        {"campaign7_BaseEnemy (7)", 51623120}, // Crush Forces - Zigzag Fourth Floor Experiment
+        {"campaign7_MilkyEnemy (2)", 51623121}, // Crush Forces - Zigzag Third Floor Milky
+        {"campaign7_LeapyEnemy (3)", 51623122}, // Crush Forces - Zigzag Third Floor Leapy
+        {"campaign7_BaseEnemy (6)", 51623123}, // Crush Forces - Zigzag Second Floor Experiment
+        {"campaign7_MilkyEnemy (3)", 51623124}, // Crush Forces - Zigzag First Floor Milky
+        {"campaign7_LeapyEnemy (4)", 51623125}, // Crush Forces - Zigzag First Floor Leapy
+        {"campaign7_BaseEnemy (8)", 51623126}, // Crush Forces - Zigzag First Floor Experiment
+        {"campaign7_OrangeEnemy (6)", 51623127}, // Crush Forces - Zigzag First Floor Orange
+        {"campaign8_Level/MilkyEnemy", 51623128}, // Mount Basins - First Outpost Milky
+        {"campaign8_Level/LeapyEnemy", 51623129}, // Mount Basins - Second Outpost Topside Leapy
+        {"campaign8_Level/BaseEnemy", 51623130}, // Mount Basins - Second Outpost Experiment 1
+        {"campaign8_Level/BaseEnemy (1)", 51623131}, // Mount Basins - Second Outpost Experiment 2
+        {"campaign8_Level/OrangeEnemy", 51623132}, // Mount Basins - Second Outpost Orange
+        {"campaign8_Level/LeapyEnemy (1)", 51623133}, // Mount Basins - Second Outpost Leapy
+        {"campaign8_Level/MilkyEnemy (1)", 51623134}, // Mount Basins - Second Outpost Milky
+        {"campaign8_Level/MilkyEnemy (2)", 51623135}, // Mount Basins - Before Third Outpost Milky
+        {"campaign8_Level/LeapyEnemy (2)", 51623136}, // Mount Basins - Before Third Outpost Leapy 1
+        {"campaign8_Level/OrangeEnemy (1)", 51623137}, // Mount Basins - Before Third Outpost Orange
+        {"campaign8_Level/BaseEnemy (2)", 51623138}, // Mount Basins - Before Third Outpost Experiment
+        {"campaign8_Level/LeapyEnemy (3)", 51623139}, // Mount Basins - Before Third Outpost Leapy 2
+        {"campaign8_Level/LeapyEnemy (5)", 51623140}, // Mount Basins - Third Outpost First Floor Leapy
+        {"campaign8_Level/OrangeEneny (2)", 51623141}, // Mount Basins - Third Outpost First Floor Orange
+        {"campaign8_Level/MilkyEnemy (3)", 51623142}, // Mount Basins - Third Outpost Second Floor Milky 1
+        {"campaign8_Level/BaseEnemy (3)", 51623143}, // Mount Basins - Third Outpost First Floor Experiment 1
+        {"campaign8_LeapyEnemy (6)", 51623144}, // Mount Basins - Third Outpost Third Floor Leapy
+        {"campaign8_BaseEnemy (4)", 51623145}, // Mount Basins - Third Outpost Second Floor Experiment
+        {"campaign8_OrangeEnemy (3)", 51623146}, // Mount Basins - Third Outpost Second Floor Orange
+        {"campaign8_MilkyEnemy (4)", 51623147}, // Mount Basins - Third Outpost Second Floor Milky 2
+        {"campaign8_Level/BaseEnemy (5)", 51623148}, // Mount Basins - Third Outpost First Floor Experiment 2
+        {"campaign8_Level/OrangeEnemy (4)", 51623149}, // Mount Basins - Pillars Orange
+        {"campaign8_Level/LeapyEnemy (4)", 51623150}, // Mount Basins - Pillars Cave Leapy
+        {"campaign8_Level/AlbinoEnemy", 51623151}, // Mount Basins - Pillars Cave Albino
+        {"campaign8_Level/BaseEnemy (6)", 51623152}, // Mount Basins - Pillars Experiment
+        {"campaign8_Level/MilkyEnemy (5)", 51623153}, // Mount Basins - Pillars Milky
+        {"campaign8_Level/BaseEnemy (7)", 51623154}, // Mount Basins - Before Exit Experiment
+        {"campaign8_Level/MilkyEnemy (6)", 51623155}, // Mount Basins - Before Exit Milky
+        {"campaign9_BaseEnemy", 51623156}, // Blue Sewers - Entry Hallway Experiment 1
+        {"campaign9_OrangeEnemy", 51623157}, // Blue Sewers - Entry Hallway Orange
+        {"campaign9_BaseEnemy (1)", 51623158}, // Blue Sewers - Entry Hallway Experiment 2
+        {"campaign9_LeapyEnemy", 51623159}, // Blue Sewers - Entry Hallway Leapy
+        {"campaign9_ChompyEnemy", 51623160}, // Blue Sewers - Funnel Room Chompy
+        {"campaign9_MilkyEnemy", 51623161}, // Blue Sewers - Funnel Room Milky
+        {"campaign9_BaseEnemy (2)", 51623162}, // Blue Sewers - Funnel Room Experiment
+        {"campaign9_LeapyEnemy (1)", 51623163}, // Blue Sewers - Funnel Room Leapy
+        {"campaign9_ChompyEnemy (1)", 51623164}, // Blue Sewers - Pool Chompy 1
+        {"campaign9_BaseEnemy (3)", 51623165}, // Blue Sewers - Pool Dead End Experiment 1
+        {"campaign9_BaseEnemy (4)", 51623166}, // Blue Sewers - Pool Dead End Experiment 2
+        {"campaign9_MilkyEnemy (1)", 51623167}, // Blue Sewers - Pool Milky
+        {"campaign9_LeapyEnemy (2)", 51623168}, // Blue Sewers - Pool Leapy
+        {"campaign9_ChomyEnemy (2)", 51623169}, // Blue Sewers - Pool Chompy 2
+        {"campaign9_ChompyEnemy (3)", 51623170}, // Blue Sewers - Elevator Chompy
+        {"campaign9_LeapyEnemy (3)", 51623171}, // Blue Sewers - Elevator Leapy
+        {"campaign9_BaseEnemy (5)", 51623172}, // Blue Sewers - Heart Hallway Experiment
+        {"campaign9_OrangeEnemy (1)", 51623173}, // Blue Sewers - Heart Hallway Orange
+        {"campaign9_MilkyEnemy (2)", 51623174}, // Blue Sewers - Heart Hallway Milky
+        {"campaign9_LeapyEnemy (4)", 51623175}, // Blue Sewers - Heart Hallway Leapy
+        {"campaign9_ChompyEnemy (4)", 51623176}, // Blue Sewers - Gate One Chompy
+        {"campaign9_OrangeEnemy (2)", 51623177}, // Blue Sewers - Gate Two Orange
+        {"campaign9_BaseEnemy (6)", 51623178}, // Blue Sewers - Sliding Hallway Experiment
+        {"campaign9_BaseEnemy (7)", 51623179}, // Blue Sewers - Exit Hallway Experiment
+        {"campaign9_OrangeEnemy (3)", 51623180}, // Blue Sewers - Exit Hallway Orange
+        {"campaign9_LeapyEnemy (5)", 51623181}, // Blue Sewers - Exit Hallway Leapy
     };
     static void Prefix(BodyScript __instance)
     {
