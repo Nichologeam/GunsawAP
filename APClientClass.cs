@@ -4,6 +4,7 @@ using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using BepInEx;
+using HarmonyLib;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,7 +30,7 @@ public class APClientClass
 
     public static string[]? TryConnect(string address, string slot, string? password)
     {
-        if (ThreadingHelper.Instance == null) // V5.0.2 causes BepInEx's bootstrapper to fail creating this, so we'll do it ourselves.
+        if (ThreadingHelper.Instance == null)
         {
             Startup.Logger.LogWarning("BepInEx.ThreadingHelper is null. Recreating...");
             var threadingHelperType = typeof(ThreadingHelper);
@@ -71,6 +72,10 @@ public class APClientClass
         goalLevel = -1;
         enemysanity = false;
         UnlockedLevels.Clear();
+        foreach (int key in SawianUnlocks.UnlockedSawians.Keys.ToList())
+        {
+            SawianUnlocks.UnlockedSawians[key] = 0;
+        }
         Time.timeScale = 1;
     }
 
@@ -165,6 +170,56 @@ public class APClientClass
                 UnlockedLevels.Add(item.ItemName);
                 processed = true;
             }
+            if (item.ItemName.StartsWith("Sawian - "))
+            {
+                switch (item.ItemName)
+                {
+                    case "Sawian - Experiment":
+                        SawianUnlocks.UnlockedSawians[0] = 1;
+                        break;
+                    case "Sawian - Orange":
+                        SawianUnlocks.UnlockedSawians[1] = 1;
+                        break;
+                    case "Sawian - Milky":
+                        SawianUnlocks.UnlockedSawians[2] = 1;
+                        break;
+                    case "Sawian - Leapy":
+                        SawianUnlocks.UnlockedSawians[3] = 1;
+                        break;
+                    case "Sawian - Chompy":
+                        SawianUnlocks.UnlockedSawians[4] = 1;
+                        break;
+                    case "Sawian - Roza":
+                        SawianUnlocks.UnlockedSawians[5] = 1;
+                        break;
+                    case "Sawian - Voyager":
+                        SawianUnlocks.UnlockedSawians[6] = 1;
+                        break;
+                    case "Sawian - Baron":
+                        SawianUnlocks.UnlockedSawians[7] = 1;
+                        break;
+                    case "Sawian - Chik":
+                        SawianUnlocks.UnlockedSawians[8] = 1;
+                        break;
+                    case "Sawian - Crystal":
+                        SawianUnlocks.UnlockedSawians[9] = 1;
+                        break;
+                    case "Sawian - Velvet":
+                        SawianUnlocks.UnlockedSawians[10] = 1;
+                        break;
+                    case "Sawian - Icke":
+                        SawianUnlocks.UnlockedSawians[11] = 1;
+                        break;
+                    case "Sawian - Shelly":
+                        SawianUnlocks.UnlockedSawians[12] = 1;
+                        break;
+                    case "Sawian - Dune":
+                        SawianUnlocks.UnlockedSawians[13] = 1;
+                        break;
+                }
+                SawianUnlocks.SetSwapability();
+                processed = true;
+            }
             if (!processed)
             {
                 switch (item.ItemName) // then put everything else in a switch statement to make it cleaner
@@ -195,7 +250,15 @@ public class APClientClass
         {
             if (!APCanvas.InGame)
             {
-                APCanvas.ShowMainGUI = true;
+                AccessTools.FieldRef<MainMenuManager, int> currentScreen = AccessTools.FieldRefAccess<MainMenuManager, int>("currentScreen");
+                if (currentScreen(GameObject.Find("Canvas").GetComponent<MainMenuManager>()) == 3) // on character select screen
+                {
+                    APCanvas.ShowMainGUI = false;
+                }
+                else
+                {
+                    APCanvas.ShowMainGUI = true;
+                }
             }
             else if (GameObject.Find("GameManager/Canvas").transform.Find("PauseMenu").gameObject.activeSelf) // pause menu is open
             {
@@ -211,6 +274,7 @@ public class APClientClass
             APCanvas.ShowMainGUI = false; // default false
         }
         APCanvas.UpdateGUIDescriptions();
+        SawianUnlocks.UpdatePlayerPrefs();
         if (session is null) return;
         if (session?.Socket is null || !session.Socket.Connected) return;
         NextSend -= Time.deltaTime;

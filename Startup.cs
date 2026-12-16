@@ -3,6 +3,7 @@ using BepInEx.Logging;
 using HarmonyLib;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GunsawAP;
 
@@ -29,5 +30,6 @@ public class Startup : BaseUnityPlugin
         apHarmony.PatchAll();
         Logger.LogInfo("Harmony patches applied!");
         PlayerPrefs.SetInt("progress", 16); // unlock all levels
+        SceneManager.sceneLoaded += SawianUnlocks.SetSwapability;
     }
 }

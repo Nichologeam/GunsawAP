@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 def create_regions(world: "GunsawWorld"):
     menu = create_region(world, "Menu")
     basictraining = create_region_and_connect(world, "Basic Training", "Menu -> Basic Training", menu)
+    basictrainingunderside = create_region_and_connect(world, "Basic Training Underside", "Basic Training -> Basic Training Underside", basictraining)
     lockbreak = create_region_and_connect(world, "Lock Break", "Menu -> Lock Break", menu)
     boxcheck = create_region_and_connect(world, "Box Check", "Menu -> Box Check", menu)
     greenskies = create_region_and_connect(world, "Green Skies", "Menu -> Green Skies", menu)
@@ -29,6 +30,9 @@ def create_regions(world: "GunsawWorld"):
 
     entrance = next(e for e in menu.exits if e.name == "Menu -> Basic Training")
     world.set_rule(entrance, Has("Basic Training Unlock"))
+
+    entrance = next(e for e in basictraining.exits if e.name == "Basic Training -> Basic Training Underside")
+    world.set_rule(entrance, HasAll("Progressive Swap Charge", "Sawian - Experiment"))
 
     entrance = next(e for e in menu.exits if e.name == "Menu -> Lock Break")
     world.set_rule(entrance, Has("Lock Break Unlock"))
@@ -88,7 +92,8 @@ def create_region(world: "GunsawWorld", name: str) -> Region:
         location = GunsawLocation(world.player, key, data.ap_code, reg)
         rule = True_()
 
-        # logic rules go here
+        if key in ("Basic Training - A-Rank", "Basic Training - U-Rank", "Basic Training - X-Rank"):
+            rule = Has("Telekenesis")
 
         world.set_rule(location, rule)
         reg.locations.append(location)

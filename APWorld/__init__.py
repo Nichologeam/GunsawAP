@@ -77,7 +77,6 @@ class GunsawWorld(World):
             "Enemysanity":         self.options.Enemysanity.value,
             "Ranksanity":          self.options.Ranksanity.value,
             "Vehiclesanity":       self.options.Vehiclesanity.value,
-            "UnlockSawians":       self.options.UnlockSawians.value,
             "StartingSawian":      self.options.StartingSawian.value,
             "APWorldVersion":      "v0.0.1",
 
@@ -117,7 +116,6 @@ class GunsawWorld(World):
         self.options.Enemysanity.value = slot_data["Enemysanity"]
         self.options.Ranksanity.value = slot_data["Ranksanity"]
         self.options.Vehiclesanity.value = slot_data["Vehiclesanity"]
-        self.options.UnlockSawians.value = slot_data["UnlockSawians"]
         self.options.StartingSawian.value = slot_data["StartingSawian"]
 
         return slot_data

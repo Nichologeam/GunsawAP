@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from . import GunsawWorld
 
-def sawian_items_enabled(world: "GunsawWorld") -> bool:
-    return bool(world.options.UnlockSawians.value)
+#def sawian_items_enabled(world: "GunsawWorld") -> bool:
+    #return bool(world.options.UnlockSawians.value)
 
 def create_item(world: "GunsawWorld", name: str) -> GunsawItem:
     item_data = item_table.get(name)
@@ -36,10 +36,9 @@ def create_itempool(world: "GunsawWorld") -> list["GunsawItem"]:
         pool.append(create_item(world, level))
 
     # --- Sawians ---
-    if sawian_items_enabled(world):
-        for sawian_name in sawians.keys():
-            item = create_item(world, sawian_name)
-            pool.append(item)
+    for sawian_name in sawians.keys():
+        item = create_item(world, sawian_name)
+        pool.append(item)
 
     # --- Abilities ---
     for ability, data in abilities.items():
@@ -102,8 +101,19 @@ levels = {
 
 sawians = {
     "Sawian - Experiment": ItemData(51623020, ItemClassification.progression),
-    "Sawian - Milky": ItemData(51623021, ItemClassification.progression),
-    "Sawian - Dune": ItemData(51623022, ItemClassification.progression)
+    "Sawian - Orange": ItemData(51623021, ItemClassification.progression),
+    "Sawian - Milky": ItemData(51623022, ItemClassification.progression),
+    "Sawian - Leapy": ItemData(51623023, ItemClassification.progression),
+    "Sawian - Chompy": ItemData(51623024, ItemClassification.progression),
+    "Sawian - Roza": ItemData(51623025, ItemClassification.progression),
+    "Sawian - Voyager": ItemData(51623026, ItemClassification.progression),
+    "Sawian - Baron": ItemData(51623027, ItemClassification.progression),
+    "Sawian - Chik": ItemData(51623028, ItemClassification.progression),
+    "Sawian - Crystal": ItemData(51623029, ItemClassification.progression),
+    "Sawian - Velvet": ItemData(51623030, ItemClassification.progression),
+    "Sawian - Icke": ItemData(51623031, ItemClassification.progression),
+    "Sawian - Shelly": ItemData(51623032, ItemClassification.progression),
+    "Sawian - Dune": ItemData(51623033, ItemClassification.progression)
 }
 
 abilities = {
@@ -117,10 +127,10 @@ weapons = { # start with whatever the starting sawian's starting weapon is, the 
 }
 
 filler_items = { # placeholder names
-    "SMG ammo": ItemData(51623200, ItemClassification.filler),
-    "Handgun ammo": ItemData(51623201, ItemClassification.filler),
-    "Shotgun ammo": ItemData(51623202, ItemClassification.filler),
-    "Grenade ammo": ItemData(51623203, ItemClassification.filler),
+    "Mini ammo": ItemData(51623200, ItemClassification.filler), # 50
+    "Normal ammo": ItemData(51623201, ItemClassification.filler), # 30
+    "Heavy ammo": ItemData(51623202, ItemClassification.filler), # 10
+    "Dynamite ammo": ItemData(51623203, ItemClassification.filler), # 3
     "Extra Swap Charge": ItemData(51623204, ItemClassification.filler) # caps out at Progressive Swap Charge maximum
 }
 
@@ -131,10 +141,10 @@ trap_items = {
 }
 
 junk_weights = {
-    "SMG ammo": 10,
-    "Handgun ammo": 7,
-    "Shotgun ammo": 4,
-    "Grenade ammo": 2,
+    "Mini ammo": 10,
+    "Normal ammo": 7,
+    "Heavy ammo": 4,
+    "Dynamite ammo": 2,
     "Extra Swap Charge": 1
 }
 

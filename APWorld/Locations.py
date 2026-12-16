@@ -41,10 +41,10 @@ enemysanity_locations = { # usually in the natural order the enemy is encountere
     "Basic Training - Weapon Types Tutorial Experiment": LocData(51623005, "Basic Training"),
     "Basic Training - Health Tutorial Experiment": LocData(51623006, "Basic Training"),
     "Basic Training - Focus Tutorial Experiment": LocData(51623007, "Basic Training"),
-    "Basic Training - Leftside Albino Experiment": LocData(51623008, "Basic Training"),
-    "Basic Training - Beneath Facility Experiment 1": LocData(51623009, "Basic Training"),
-    "Basic Training - Beneath Facility Experiment 2": LocData(51623010, "Basic Training"),
-    "Basic Training - Beneath Facility Experiment 3": LocData(51623011, "Basic Training"),
+    # "Basic Training - Leftside Albino Experiment": LocData(51623008, "Basic Training"), Unreachable
+    "Basic Training - Beneath Facility Experiment 1": LocData(51623009, "Basic Training Underside"),
+    "Basic Training - Beneath Facility Experiment 2": LocData(51623010, "Basic Training Underside"),
+    "Basic Training - Beneath Facility Experiment 3": LocData(51623011, "Basic Training Underside"),
     "Lock Break - First Experiment": LocData(51623012, "Lock Break"),
     "Lock Break - Large Elevator Experiment": LocData(51623013, "Lock Break"),
     "Lock Break - Large Elevator Top Experiment 1": LocData(51623014, "Lock Break"), # left
@@ -119,20 +119,20 @@ enemysanity_locations = { # usually in the natural order the enemy is encountere
 }
 
 vehiclesanity_locations = {
-    "Basic Training - Beneath Facility Golf Cart 1": LocData(51623300, "Basic Training"),
-    "Basic Training - Beneath Facility Golf Cart 2": LocData(51623301, "Basic Training"),
-    "Basic Training - Beneath Facility Go-Kart": LocData(51623302, "Basic Training"),
+    "Basic Training - Beneath Facility Golf Cart 1": LocData(51623300, "Basic Training Underside"),
+    "Basic Training - Beneath Facility Golf Cart 2": LocData(51623301, "Basic Training Underside"),
+    "Basic Training - Beneath Facility Go-Kart": LocData(51623302, "Basic Training Underside"),
     "Lock Break - Starting Area Golf Cart": LocData(51623303, "Lock Break"),
 }
 ranksanity_locations = {
     "Basic Training - Completion": LocData(51623400, "Basic Training"),
     "Basic Training - D-Rank": LocData(51623401, "Basic Training"),
-    "Basic Training - C-Rank": LocData(51623402, "Basic Training"),
-    "Basic Training - B-Rank": LocData(51623403, "Basic Training"),
-    "Basic Training - A-Rank": LocData(51623404, "Basic Training"),
-    "Basic Training - S-Rank": LocData(51623405, "Basic Training"),
-    "Basic Training - U-Rank": LocData(51623406, "Basic Training"),
-    "Basic Training - X-Rank": LocData(51623407, "Basic Training"),
+    "Basic Training - C-Rank": LocData(51623402, "Basic Training Underside"),
+    "Basic Training - B-Rank": LocData(51623403, "Basic Training Underside"),
+    "Basic Training - A-Rank": LocData(51623404, "Basic Training Underside"),
+    "Basic Training - S-Rank": LocData(51623405, "Basic Training Underside"),
+    "Basic Training - U-Rank": LocData(51623406, "Basic Training Underside"),
+    "Basic Training - X-Rank": LocData(51623407, "Basic Training Underside"),
     "Lock Break - Completion": LocData(51623408, "Lock Break"),
     "Lock Break - D-Rank": LocData(51623409, "Lock Break"),
     "Lock Break - C-Rank": LocData(51623410, "Lock Break"),

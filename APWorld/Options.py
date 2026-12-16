@@ -123,15 +123,6 @@ class Vehiclesanity(Toggle):
     """
     display_name = "Vehiclesanity"
 
-class UnlockSawians(Toggle):
-    """
-    Turns the ability to play as each Sawian into an item.
-    You will always start with one.
-
-    Note: Sawians will always be locations regardless of option.
-    """
-    display_name = "Unlock Sawians"
-
 class StartingSawian(Choice):
     """
     Only has an effect if Unlock Sawians is on.
@@ -139,8 +130,19 @@ class StartingSawian(Choice):
     """
     display_name = "Starting Sawian"
     option_experiment = 1
-    option_milky = 2
-    option_dune = 3
+    option_orange = 2
+    option_milky = 3
+    option_leapy = 4
+    option_chompy = 5
+    option_roza = 6
+    option_voyager = 7
+    option_baron = 8
+    option_chik = 9
+    option_crystal = 10
+    option_velvet = 11
+    option_icke = 12
+    option_shelly = 13
+    option_dune = 14
     default = "random"
 
 class TrapPercentage(Range):
@@ -168,7 +170,6 @@ class GunsawOptions(PerGameCommonOptions):
     Enemysanity:           Enemysanity
     Ranksanity:            Ranksanity
     Vehiclesanity:         Vehiclesanity
-    UnlockSawians:         UnlockSawians
     StartingSawian:        StartingSawian
     TrapPercentage:        TrapPercentage
     TrapWeights:           TrapWeights
@@ -177,7 +178,7 @@ class GunsawOptions(PerGameCommonOptions):
 gunsaw_option_groups = [
     OptionGroup("Goal", [GoalRequirement, GivenLevel]),
     OptionGroup("Locations", [Enemysanity, Ranksanity, Vehiclesanity]),
-    OptionGroup("Items", [UnlockSawians, StartingSawian]),
+    OptionGroup("Items", [StartingSawian]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights])
     #OptionGroup("Cross-Game Interactions", [EnergyLink, SleepLink, Gifting])
 ]
