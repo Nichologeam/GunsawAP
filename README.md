@@ -36,8 +36,7 @@ This method is more hands-on, but you don't have to download anything more than 
       - The top textbox is the server IP, which is that `archipelago.gg:xxxxx` on the connection page. If the server is hosted on your own PC, this is `localhost`
       - The middle textbox is your slot name. This is the name inside your .yaml file
       - The bottom textbox is the server's password
-4. Upon connecting, the game's console (assigned to ~ on QWERTY keyboards) can be used as a text client. See the section below for more info
-5. If anything goes wrong while playing, please let me know. You can contact me...
+4. If anything goes wrong while playing, please let me know. You can contact me...
 	- In the Archipelago Discord in the Gunsaw thread in #custom-games
 	- In the Target Planet Discord in the Gunsaw Multiworld Randomizer thread in #art
     - In the Casualties Unknown Modding Community Discord in the Gunsaw Multiworld Randomizer thread in #public-creations
