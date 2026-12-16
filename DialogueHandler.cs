@@ -52,7 +52,22 @@ class SwitchCharacterDialogueCreator
 
 [HarmonyPatch(typeof(Chatter), "OnWillRenderObject")]
 // Stops reloading and damage lines from playing for the player, as these cause NullReferenceExceptions
-class ChatterPlayerDisabler
+class RenderChatterPlayerDisabler
+{
+    private static readonly AccessTools.FieldRef<Chatter, BodyScript> body = AccessTools.FieldRefAccess<Chatter, BodyScript>("body"); // this variable is private normally
+    static bool Prefix(Chatter __instance)
+    {
+        if (body(__instance).isPlayer)
+        {
+            return false;
+        }
+        return true;
+    }
+}
+
+[HarmonyPatch(typeof(Chatter), "Dismembered")]
+// Stops dismemberment lines from playing for the player, as these cause NullReferenceExceptions
+class DismemberChatterPlayerDisabler
 {
     private static readonly AccessTools.FieldRef<Chatter, BodyScript> body = AccessTools.FieldRefAccess<Chatter, BodyScript>("body"); // this variable is private normally
     static bool Prefix(Chatter __instance)
