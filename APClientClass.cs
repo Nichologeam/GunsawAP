@@ -240,6 +240,7 @@ public class APClientClass
                             player.ammoAmount[4] += 3;
                             break;
                     }
+                    player.OnAmmoChanged.Invoke();
                 }
                 return;
             }

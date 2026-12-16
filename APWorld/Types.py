@@ -49,8 +49,19 @@ level_type_to_name = {
 
 sawian_to_name = {
     1: "Sawian - Experiment",
-    2: "Sawian - Milky",
-    3: "Sawian - Dune"
+    2: "Sawian - Orange",
+    3: "Sawian - Milky",
+    4: "Sawian - Leapy",
+    5: "Sawian - Chompy",
+    6: "Sawian - Roza",
+    7: "Sawian - Voyager",
+    8: "Sawian - Baron",
+    9: "Sawian - Chik",
+    10: "Sawian - Crystal",
+    11: "Sawian - Velvet",
+    12: "Sawian - Icke",
+    13: "Sawian - Shelly",
+    14: "Sawian - Dune"
 }
 
 class ItemData(NamedTuple):
