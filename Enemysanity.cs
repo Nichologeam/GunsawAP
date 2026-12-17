@@ -191,6 +191,44 @@ class EnemysanityBodyDeathPatch
         {"campaign9_BaseEnemy (7)", 51623179}, // Blue Sewers - Exit Hallway Experiment
         {"campaign9_OrangeEnemy (3)", 51623180}, // Blue Sewers - Exit Hallway Orange
         {"campaign9_LeapyEnemy (5)", 51623181}, // Blue Sewers - Exit Hallway Leapy
+        {"campaign10_MilkyEnemy", 51623182}, // Weird Technology - First Building Milky
+        {"campaign10_LeapyEnemy", 51623183}, // Weird Technology - First Building Leapy
+        {"campaign10_ChompyEnemy", 51623184}, // Weird Technology - First Building Chompy
+        {"campaign10_BaseEnemy", 51623185}, // Weird Technology - First Building Underside Experiment
+        {"campaign10_OrangeEnemy (1)", 51623186}, // Weird Technology - Cliffside Orange
+        {"campaign10_LeapyEnemy (2)", 51623187}, // Weird Technology - Cliffside Leapy
+        {"campaign10_ChompyEnemy (2)", 51623188}, // Weird Technology - Lake Chompy
+        {"campaign10_OrangeEnemy (2)", 51623189}, // Weird Technology - E.O. Orange
+        {"campaign10_ChompyEnemy (4)", 51623190}, // Weird Technology - E.O. Chompy
+        {"campaign10_MilkyEnemy (3)", 51623191}, // Weird Technology - E.O. Milky 1
+        {"campaign10_MilkyEnemy (4)", 51623192}, // Weird Technology - E.O. Milky 2
+        {"campaign10_BaseEnemy (1)", 51623193}, // Weird Technology - Unarmed Experiment
+        {"campaign10_ChompyEnemy (5)", 51623194}, // Weird Technology - Sawmill Chompy 1
+        {"campaign10_LeapyEnemy (3)", 51623195}, // Weird Technology - Sawmill Leapy 1
+        {"campaign10_BaseEnemy (2)", 51623196}, // Weird Technology - Sawmill Experiment
+        {"campaign10_MilkyEnemy (5)", 51623197}, // Weird Technology - Sawmill Milky 1
+        {"campaign10_OrangeEnemy (3)", 51623198}, // Weird Technology - Sawmill Orange 1
+        {"campaign10_ChompyEnemy (6)", 51623199}, // Weird Technology - Sawmill Chompy 2
+        {"campaign10_LeapyEnemy (4)", 51623200}, // Weird Technology - Sawmill Leapy 2
+        {"campaign10_OrangeEnemy (4)", 51623201}, // Weird Technology - Sawmill Orange 2
+        {"campaign10_MilkyEnemy (6)", 51623202}, // Weird Technology - Sawmill Milky 2
+        {"campaign10_BaseEnemy (6)", 51623203}, // Weird Technology - Underground Corridor Experiment 1
+        {"campaign10_BaseEnemy (5)", 51623204}, // Weird Technology - Underground Corridor Experiment 2
+        {"campaign10_MilkyEnemy (9)", 51623205}, // Weird Technology - Underground Corridor Milky
+        {"campaign10_OrangeEnemy", 51623206}, // Weird Technology - Underground Corridor Orange 1
+        {"campaign10_LeapyEnemy (6)", 51623207}, // Weird Technology - Underground Corridor Leapy 1
+        {"campaign10_ChompyEnemy (8)", 51623208}, // Weird Technology - Underground Corridor Chompy
+        {"campaign10_OrangeEnemy (6)", 51623209}, // Weird Technology - Underground Corridor Orange 2
+        {"campaign10_BaseEnemy (7)", 51623210}, // Weird Technology - Underground Corridor Experiment 3
+        {"campaign10_LeapyEnemy (7)", 51623211}, // Weird Technology - Underground Corridor Leapy 2
+        {"campaign10_BaseEnemy (8)", 51623212}, // Weird Technology - Underground Corridor Experiment 4
+        {"campaign10_BaseEnemy (3)", 51623213}, // Weird Technology - Weightless Experiment
+        {"campaign10_BaseEnemy (4)", 51623214}, // Weird Technology - Low Gravity Experiment 1
+        {"campaign10_OrangeEnemy (5)", 51623215}, // Weird Technology - Low Gravity Orange
+        {"campaign10_ChompyEnemy (9)", 51623216}, // Weird Technology - Low Gravity Chompy
+        {"campaign10_LeapyEnemy (5)", 51623217}, // Weird Technology - Low Gravity Leapy
+        {"campaign10_BaseEnemy (9)", 51623218}, // Weird Technology - Low Gravity Experiment 2
+        {"campaign10_MilkyEnemy (8)", 51623219}, // Weird Technology - Low Gravity Milky
     };
     static void Prefix(BodyScript __instance)
     {
