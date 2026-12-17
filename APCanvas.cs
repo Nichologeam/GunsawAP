@@ -367,7 +367,7 @@ public class APCanvas : MonoBehaviour
             ItemText.text = ItemQueue.Dequeue();
             ItemNotif.SetActive(true);
             AudioClip sound = Resources.Load("sounds/menuGo") as AudioClip;
-            Sound.Play(sound, Vector2.zero);
+            Sound.Play(sound, Vector2.zero, twoDimensional: true);
             yield return new WaitForSecondsRealtime(4);
             ItemNotif.SetActive(false);
             yield return 0; // one frame of downtime to make it clearer that the next item is a new one
@@ -381,7 +381,7 @@ public class APCanvas : MonoBehaviour
             HintText.text = HintQueue.Dequeue();
             HintNotif.SetActive(true);
             AudioClip sound = Resources.Load("sounds/buttonClick") as AudioClip;
-            Sound.Play(sound, Vector2.zero);
+            Sound.Play(sound, Vector2.zero, twoDimensional: true);
             yield return new WaitForSecondsRealtime(5);
             HintNotif.SetActive(false);
             yield return 0; // one frame of downtime to make it clearer that the next hint is a new one
