@@ -79,3 +79,18 @@ class DismemberChatterPlayerDisabler
         return true;
     }
 }
+
+[HarmonyPatch(typeof(Chatter), "Died")]
+// Stops death lines from playing for the player, as these cause NullReferenceExceptions
+class DeathChatterPlayerDisabler
+{
+    private static readonly AccessTools.FieldRef<Chatter, BodyScript> body = AccessTools.FieldRefAccess<Chatter, BodyScript>("body"); // this variable is private normally
+    static bool Prefix(Chatter __instance)
+    {
+        if (body(__instance).isPlayer)
+        {
+            return false;
+        }
+        return true;
+    }
+}
