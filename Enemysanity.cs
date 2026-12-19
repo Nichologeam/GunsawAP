@@ -370,6 +370,52 @@ class EnemysanityBodyDeathPatch
         {"campaign14_CarverEnemy (8)", 51623358}, // Acid Plant - Outside Garbage Disposal Voyager
         {"campaign14_MilkyEnemy (5)", 51623359}, // Acid Plant - Outside Garbage Disposal Milky
         {"campaign14_LeapyEnemy (5)", 51623360}, // Acid Plant - Outside Garbage Disposal Leapy
+        // the hierarchy of this level is a complete mess
+        {"SampleScene_Level/MilkyEnemy (3)", 51623361}, // Trash Containment - Entryway Milky
+        {"SampleScene_Demo/BaseEnemy (1)", 51623362}, // Trash Containment - Upper Entryway Hall Experiment
+        {"SampleScene_RozaEnemy", 51623363}, // Trash Containment - Upper Entryway Hall Roza
+        {"SampleScene_Level/LeapyEnemy", 51623364}, // Trash Containment - Upper Entryway Hall Leapy
+        {"SampleScene_RobotEnemy", 51623365}, // Trash Containment - Upper Entryway Hall G4A
+        {"SampleScene_CarverEnemy (3)", 51623366}, // Trash Containment - Entryway Dropdown Voyager
+        {"SampleScene_VelvetEnemy", 51623367}, // Trash Containment - Entryway Dropdown Velvet
+        {"SampleScene_VelvetEnemy (1)", 51623368}, // Trash Containment - Ambush Room Velvet
+        {"SampleScene_Level/MilkyEnemy", 51623369}, // Trash Containment - Ambush Room Milky
+        {"SampleScene_Level/LeapyEnemy (1)", 51623370}, // Trash Containment - Ambush Room Leapy
+        {"SampleScene_AvelynEnemy", 51623371}, // Trash Containment - Ambush Room Chik
+        {"SampleScene_IckeEnemy", 51623372}, // Trash Containment - Elevator Ascent Icke 1
+        {"SampleScene_AvelynEnemy (1)", 51623373}, // Trash Containment - Elevator Ascent Chik
+        {"SampleScene_IckeEnemy (1)", 51623374}, // Trash Containment - Elevator Ascent Icke 2
+        {"SampleScene_CarverEnemy (2)", 51623375}, // Trash Containment - Elevator Ascent Voyager
+        {"SampleScene_RobotEnemy (1)", 51623376}, // Trash Containment - Elevator Ascent G4A
+        {"SampleScene_Level/OrangeEnemy (3)", 51623377}, // Trash Containment - Upper Hallway Orange
+        {"SampleScene_Level/MilkyEnemy (1)", 51623378}, // Trash Containment - Upper Hallway Milky
+        {"SampleScene_CrystalEnemy", 51623379}, // Trash Containment - Upper Hallway Crystal
+        {"SampleScene_Level/LeapyEnemy (2)", 51623380}, // Trash Containment - Upper Hallway Leapy
+        {"SampleScene_CrystalEnemy (1)", 51623381}, // Trash Containment - Descent Top Crystal
+        {"SampleScene_AvelynEnemy (2)", 51623382}, // Trash Containment - Descent Top Chik
+        {"SampleScene_Demo/BaseEnemy (19)", 51623383}, // Trash Containment - Descent Bottom Experiment 1
+        {"SampleScene_Level/LeapyEnemy (3)", 51623384}, // Trash Containment - Descent Bottom Leapy
+        {"SampleScene_RobotEnemy (2)", 51623385}, // Trash Containment - Descent Bottom G4A
+        {"SampleScene_Demo/BaseEnemy (24)", 51623386}, // Trash Containment - Descent Bottom Experiment 2
+        {"SampleScene_IckeEnemy (2)", 51623387}, // Trash Containment - Descent Bottom Icke
+        {"SampleScene_AvelynEnemy (3)", 51623388}, // Trash Containment - Descent Bottom Chik
+        {"SampleScene_Level/MilkyEnemy (5)", 51623389}, // Trash Containment - Descent Bottom Milky
+        {"SampleScene_CarverEnemy", 51623390}, // Trash Containment - Descent Bottom Voyager
+        {"SampleScene_VelvetEnemy (3)", 51623391}, // Trash Containment - Descent Bottom Velvet
+        {"SampleScene_RozaEnemy (2)", 51623392}, // Trash Containment - Descent Bottom Roza
+        {"SampleScene_Level/OrangeEnemy (5)", 51623393}, // Trash Containment - Descent Bottom Orange
+        {"SampleScene_AnglerEnemy", 51623394}, // Trash Containment - Final Room Dune
+        {"SampleScene_IckeEnemy (3)", 51623395}, // Trash Containment - Final Room Icke
+        {"SampleScene_Level/MilkyEnemy (2)", 51623396}, // Trash Containment - Final Room Milky
+        {"SampleScene_Level/LeapyEnemy (4)", 51623397}, // Trash Containment - Exit Hallway Leapy
+        {"SampleScene_CrystalEnemy (2)", 51623398}, // Trash Containment - Exit Hallway Crystal
+        {"SampleScene_IckeEnemy (4)", 51623399}, // Trash Containment - Exit Hallway Icke
+        {"SampleScene_RobotEnemy (3)", 51623400}, // Trash Containment - Exit Hallway G4A
+        {"SampleScene_AvelynEnemy (4)", 51623401}, // Trash Containment - Exit Hallway Chik
+        {"SampleScene_CarverEnemy (1)", 51623402}, // Trash Containment - Exit Hallway Voyager
+        {"SampleScene_VelvetEnemy (4)", 51623403}, // Trash Containment - Exit Hallway Velvet
+        {"SampleScene_Level/OrangeEnemy (10)", 51623404}, // Trash Containment - Exit Hallway Orange
+        {"SampleScene_RozaEnemy (3)", 51623405}, // Trash Containment - Exit Hallway Roza
     };
     static void Prefix(BodyScript __instance)
     {
