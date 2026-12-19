@@ -258,6 +258,39 @@ class EnemysanityBodyDeathPatch
         {"campaign11_RozaEnemy (5)", 51623246}, // Foggy Whites - Facility Right Roof Roza
         {"campaign11_MilkyEnemy (3)", 51623247}, // Foggy Whites - Facility Right Roof Milky
         {"campaign11_OrangeEnemy (4)", 51623248}, // Foggy Whites - Facility Right Roof Orange
+        {"campaign12_OrangeEnemy", 51623249}, // Rooftops - Starting Pillars Orange
+        {"campaign12_LeapyEnemy", 51623250}, // Rooftops - Starting Pillars Leapy
+        {"campaign12_RozaEnemy", 51623251}, // Rooftops - Starting Pillars Roza
+        {"campaign12_BaseEnemy", 51623252}, // Rooftops - Starting Pillars Experiment
+        {"campaign12_ChompyEnemy", 51623253}, // Rooftops - Lower Tower Chompy
+        {"campaign12_RozaEnemy (1)", 51623254}, // Rooftops - Lower Tower Roza
+        {"campaign12_OrangeEnemy (1)", 51623255}, // Rooftops - Lower Tower Orange
+        {"campaign12_MilkyEnemy (2)", 51623256}, // Rooftops - Lower Tower Milky
+        {"campaign12_BaseEnemy (1)", 51623257}, // Rooftops - Lower Tower Experiment
+        {"campaign12_LeapyEnemy (1)", 51623258}, // Rooftops - Lower Tower Leapy
+        {"campaign12_OrangeEnemy (2)", 51623259}, // Rooftops - Tower Balcony Orange
+        {"campaign12_MilkyEnemy (1)", 51623260}, // Rooftops - Tower Balcony Milky
+        {"campaign12_OrangeEnemy (3)", 51623261}, // Rooftops - Middle Tower Orange
+        {"campaign12_LeapyEnemy (2)", 51623262}, // Rooftops - Middle Tower Leapy
+        {"campaign12_MilkyEnemy (3)", 51623263}, // Rooftops - Middle Tower Milky
+        {"campaign12_RozaEnemy (2)", 51623264}, // Rooftops - Middle Tower Roza
+        {"campaign12_ChompyEnemy (1)", 51623265}, // Rooftops - Upper Tower Chompy
+        {"campaign12_BaseEnemy (2)", 51623266}, // Rooftops - Upper Tower Experiment
+        {"campaign12_MilkyEnemy", 51623267}, // Rooftops - Upper Tower Milky
+        {"campaign12_LeapyEnemy (3)", 51623268}, // Rooftops - Tower Rooftop Leapy
+        {"campaign12_LeapyEnemy (4)", 51623269}, // Rooftops - Ramp Elevator Level 3 Leapy
+        {"campaign12_MilkyEnemy (4)", 51623270}, // Rooftops - Ramp Elevator Level 3 Milky
+        {"campaign12_RozaEnemy (3)", 51623271}, // Rooftops - Ramp Elevator Level 2 Roza
+        {"campaign12_ChompyEnemy (2)", 51623272}, // Rooftops - Ramp Elevator Level 2 Chompy
+        {"campaign12_OrangeEnemy (4)", 51623273}, // Rooftops - Ramp Elevator Level 1 Orange
+        {"campaign12_BaseEnemy (3)", 51623274}, // Rooftops - Ramp Elevator Level 1 Experiment
+        {"campaign12_BaseEnemy (4)", 51623275}, // Rooftops - Descending Rooftops Experiment 1
+        {"campaign12_RozaEnemy (4)", 51623276}, // Rooftops - Descending Rooftops Roza 1
+        {"campaign12_ChompyEnemy (3)", 51623277}, // Rooftops - Descending Rooftops Chompy
+        {"campaign12_BaseEnemy (5)", 51623278}, // Rooftops - Descending Rooftops Experiment 2
+        {"campaign12_RozaEnemy (5)", 51623279}, // Rooftops - Descending Rooftops Roza 2
+        {"campaign12_LeapyEnemy (5)", 51623280}, // Rooftops - Descending Rooftops Leapy
+        {"campaign12_OrangeEnemy (5)", 51623281}, // Rooftops - Descending Rooftops Orange
     };
     static void Prefix(BodyScript __instance)
     {
