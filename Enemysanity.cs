@@ -330,6 +330,46 @@ class EnemysanityBodyDeathPatch
         {"campaign13_RozaEnemy (5)", 51623318}, // Vanished Forts - Third Fort First Floor Roza
         {"campaign13_ChompyEnemy (6)", 51623319}, // Vanished Forts - Third Fort Underside Chompy
         {"campaign13_BaseEnemy (6)", 51623320}, // Vanished Forts - Third Fort Underside Experiment
+        {"campaign14_CarverEnemy", 51623321}, // Acid Plant - Employee Public Acid Bath Voyager
+        {"campaign14_BaseEnemy", 51623322}, // Acid Plant - Employee Public Acid Bath Experiment
+        {"campaign14_OrangeEnemy", 51623323}, // Acid Plant - Unarmed Orange
+        {"campaign14_BaseEnemy (1)", 51623324}, // Acid Plant - Employee Saw Bath Experiment
+        {"campaign14_LeapyEnemy", 51623325}, // Acid Plant - Employee Saw Bath Leapy
+        {"campaign14_MilkyEnemy", 51623326}, // Acid Plant - Employee Saw Bath Milky
+        {"campaign14_CarverEnemy (2)", 51623327}, // Acid Plant - Employee Saw Bath Voyager
+        {"campaign14_ChompyEnemy", 51623328}, // Acid Plant - Employee Saw Bath Elevator Chompy
+        {"campaign14_CarverEnemy (1)", 51623329}, // Acid Plant - Before Garbage Disposal Voyager 1
+        {"campaign14_RozaEnemy", 51623330}, // Acid Plant - Before Garbage Disposal Roza
+        {"campaign14_ChompyEnemy (1)", 51623331}, // Acid Plant - Before Garbage Disposal Chompy
+        {"campaign14_MilkyEnemy (1)", 51623332}, // Acid Plant - Before Garbage Disposal Milky
+        {"campaign14_CarverEnemy (3)", 51623333}, // Acid Plant - Before Garbage Disposal Voyager 2
+        {"campaign14_BaseEnemy (2)", 51623334}, // Acid Plant - Large Scale Garbage Disposal Experiment
+        {"campaign14_LeapyEnemy (1)", 51623335}, // Acid Plant - Large Scale Garbage Disposal Leapy
+        {"campaign14_MilkyEnemy (2)", 51623336}, // Acid Plant - Large Scale Garbage Disposal Milky
+        {"campaign14_ChompyEnemy (2)", 51623337}, // Acid Plant - First Exit Elevator Chompy
+        {"campaign14_LeapyEnemy (2)", 51623338}, // Acid Plant - First Exit Elevator Leapy
+        {"campaign14_RozaEnemy (1)", 51623339}, // Acid Plant - First Exit Elevator Roza
+        {"campaign14_CarverEnemy (4)", 51623340}, // Acid Plant - Second Exit Elevator Voyager
+        {"campaign14_OrangeEnemy (1)", 51623341}, // Acid Plant - Second Exit Elevator Orange
+        {"campaign14_ChompyEnemy (3)", 51623342}, // Acid Plant - Rooftop Chompy
+        {"campaign14_LeapyEnemy (3)", 51623343}, // Acid Plant - Rooftop Leapy
+        {"campaign14_CarverEnemy (5)", 51623344}, // Acid Plant - Rooftop Voyager
+        {"campaign14_RozaEnemy (2)", 51623345}, // Acid Plant - Top Balcony Roza
+        {"campaign14_MilkyEnemy (3)", 51623346}, // Acid Plant - Top Balcony Milky
+        {"campaign14_BaseEnemy (3)", 51623347}, // Acid Plant - Second Balcony Experiment
+        {"campaign14_ChompyEnemy (4)", 51623348}, // Acid Plant - Second Balcony Chompy
+        {"campaign14_CarverEnemy (6)", 51623349}, // Acid Plant - Second Balcony Voyager
+        {"campaign14_LeapyEnemy (4)", 51623350}, // Acid Plant - Third Balcony Leapy
+        {"campaign14_MilkyEnemy (4)", 51623351}, // Acid Plant - Third Balcony Milky
+        {"campaign14_CarverEnemy (7)", 51623352}, // Acid Plant - Fourth Balcony Voyager
+        {"campaign14_OrangeEnemy (2)", 51623353}, // Acid Plant - Fourth Balcony Orange
+        {"campaign14_BaseEnemy (4)", 51623354}, // Acid Plant - Below Balcony Experiment
+        {"campaign14_RozaEnemy (3)", 51623355}, // Acid Plant - Hot Plate Corridor Roza
+        {"campaign14_OrangeEnemy (3)", 51623356}, // Acid Plant - Hot Plate Corridor Orange
+        {"campaign14_BaseEnemy (5)", 51623357}, // Acid Plant - Hot Plate Corridor Experiment
+        {"campaign14_CarverEnemy (8)", 51623358}, // Acid Plant - Outside Garbage Disposal Voyager
+        {"campaign14_MilkyEnemy (5)", 51623359}, // Acid Plant - Outside Garbage Disposal Milky
+        {"campaign14_LeapyEnemy (5)", 51623360}, // Acid Plant - Outside Garbage Disposal Leapy
     };
     static void Prefix(BodyScript __instance)
     {
