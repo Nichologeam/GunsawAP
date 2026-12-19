@@ -291,6 +291,45 @@ class EnemysanityBodyDeathPatch
         {"campaign12_RozaEnemy (5)", 51623279}, // Rooftops - Descending Rooftops Roza 2
         {"campaign12_LeapyEnemy (5)", 51623280}, // Rooftops - Descending Rooftops Leapy
         {"campaign12_OrangeEnemy (5)", 51623281}, // Rooftops - Descending Rooftops Orange
+        {"campaign13_BaseEnemy", 51623282}, // Vanished Forts - First Fort Entrance Experiment
+        {"campaign13_CarverEnemy", 51623283}, // Vanished Forts - First Fort Entrance Voyager
+        {"campaign13_RozaEnemy", 51623284}, // Vanished Forts - Ice Hallway Roza
+        {"campaign13_BaseEnemy (1)", 51623285}, // Vanished Forts - Ice Hallway Experiment 1
+        {"campaign13_LeapyEnemy", 51623286}, // Vanished Forts - Ice Hallway Leapy
+        {"campaign13_CarverEnemy (1)", 51623287}, // Vanished Forts - Ice Hallway Voyager
+        {"campaign13_ChompyEnemy", 51623288}, // Vanished Forts - Ice Hallway Chompy
+        {"campaign13_OrangeEnemy", 51623289}, // Vanished Forts - Ice Hallway Orange
+        {"campaign13_BaseEnemy (2)", 51623290}, // Vanished Forts - Ice Hallway Experiment 2
+        {"campaign13_MilkyEnemy", 51623291}, // Vanished Forts - Ice Hallway Milky
+        {"campaign13_LeapyEnemy (1)", 51623292}, // Vanished Forts - First Fort Exit Leapy
+        {"campaign13_BaseEnemy (3)", 51623293}, // Vanished Forts - First Fort Exit Experiment
+        {"campaign13_RozaEnemy (1)", 51623294}, // Vanished Forts - First Fort Exit Roza
+        {"campaign13_ChompyEnemy (1)", 51623295}, // Vanished Forts - First Fort Exit Rooftop Chompy
+        {"campaign13_OrangeEnemy (1)", 51623296}, // Vanished Forts - Second Fort Elevator Bottom Orange
+        {"campaign13_CarverEnemy (2)", 51623297}, // Vanished Forts - Second Fort Elevator Bottom Voyager
+        {"campaign13_CarverEnemy (3)", 51623298}, // Vanished Forts - Second Fort Top Voyager
+        {"campaign13_RozaEnemy (2)", 51623299}, // Vanished Forts - Second Fort Top Roza
+        {"campaign13_ChompyEnemy (2)", 51623300}, // Vanished Forts - Second Fort Top Chompy
+        {"campaign13_MilkyEnemy (1)", 51623301}, // Vanished Forts - Second Fort Top Milky
+        {"campaign13_BaseEnemy (4)", 51623302}, // Vanished Forts - Second Fort Fifth Floor Experiment
+        {"campaign13_LeapyEnemy (2)", 51623303}, // Vanished Forts - Second Fort Fifth Floor Leapy
+        {"campaign13_CarverEnemy (4)", 51623304}, // Vanished Forts - Second Fort Fourth Floor Voyager
+        {"campaign13_ChompyEnemy (3)", 51623305}, // Vanished Forts - Second Fort Third Floor Chompy
+        {"campaign13_RozaEnemy (3)", 51623306}, // Vanished Forts - Second Fort Second Floor Roza
+        {"campaign13_OrangeEnemy (2)", 51623307}, // Vanished Forts - Ice Pool Orange
+        {"campaign13_CarverEnemy (5)", 51623308}, // Vanished Forts - Ice Pool Voyager
+        {"campaign13_MilkyEnemy (2)", 51623309}, // Vanished Forts - Third Fort Fourth Floor Milky
+        {"campaign13_ChompyEnemy (4)", 51623310}, // Vanished Forts - Third Fort Fourth Floor Chompy
+        {"campaign13_RozaEnemy (4)", 51623311}, // Vanished Forts - Third Fort Fourth Floor Roza
+        {"campaign13_BaseEnemy (5)", 51623312}, // Vanished Forts - Third Fort Third Floor Experiment
+        {"campaign13_LeapyEnemy (3)", 51623313}, // Vanished Forts - Third Fort Third Floor Leapy
+        {"campaign13_ChompyEnemy (5)", 51623314}, // Vanished Forts - Third Fort Second Floor Chompy
+        {"campaign13_MilkyEnemy (3)", 51623315}, // Vanished Forts - Third Fort Second Floor Milky
+        {"campaign13_CarverEnemy (6)", 51623316}, // Vanished Forts - Third Fort First Floor Voyager
+        {"campaign13_MilkyEnemy (4)", 51623317}, // Vanished Forts - Third Fort First Floor Milky
+        {"campaign13_RozaEnemy (5)", 51623318}, // Vanished Forts - Third Fort First Floor Roza
+        {"campaign13_ChompyEnemy (6)", 51623319}, // Vanished Forts - Third Fort Underside Chompy
+        {"campaign13_BaseEnemy (6)", 51623320}, // Vanished Forts - Third Fort Underside Experiment
     };
     static void Prefix(BodyScript __instance)
     {
