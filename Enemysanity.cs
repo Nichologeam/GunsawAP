@@ -416,6 +416,42 @@ class EnemysanityBodyDeathPatch
         {"SampleScene_VelvetEnemy (4)", 51623403}, // Trash Containment - Exit Hallway Velvet
         {"SampleScene_Level/OrangeEnemy (10)", 51623404}, // Trash Containment - Exit Hallway Orange
         {"SampleScene_RozaEnemy (3)", 51623405}, // Trash Containment - Exit Hallway Roza
+        {"beautyLevel_Level/BaseEnemy", 51623406}, // Belt Dropdown - First Building Experiment
+        {"beautyLevel_VelvetEnemy", 51623407}, // Belt Dropdown - First Building Velvet
+        {"beautyLevel_AvelynEnemy", 51623408}, // Belt Dropdown - First Building Chik
+        {"beautyLevel_Level/OrangeEnemy", 51623409}, // Belt Dropdown - First Building Rooftop Orange
+        {"beautyLevel_RobotEnemy", 51623410}, // Belt Dropdown - Second Building Roof G4A
+        {"beautyLevel_Level/MilkyEnemy", 51623411}, // Belt Dropdown - Second Building Milky
+        {"beautyLevel_ShellyEnemy", 51623412}, // Belt Dropdown - Second Building Shelly
+        {"beautyLevel_Level/CarverEnemy", 51623413}, // Belt Dropdown - Second Building Bottom Floor Voyager
+        {"beautyLevel_VelvetEnemy (1)", 51623414}, // Belt Dropdown - Second Building Bottom Floor Velvet
+        {"beautyLevel_RozaEnemy", 51623415}, // Belt Dropdown - Second Building Bottom Floor Roza
+        {"beautyLevel_OrangeEnemy (2)", 51623416}, // Belt Dropdown - Garbage Disposal Roof Orange
+        {"beautyLevel_AnglerEnemy", 51623417}, // Belt Dropdown - Garbage Disposal Roof Dune
+        {"beautyLevel_CrystalEnemy", 51623418}, // Belt Dropdown - Garbage Disposal Roof Crystal
+        {"beautyLevel_ShellyEnemy (1)", 51623419}, // Belt Dropdown - Garbage Disposal Roof Shelly
+        {"beautyLevel_BaronEnemy", 51623420}, // Belt Dropdown - Garbage Disposal Roof Baron
+        {"beautyLevel_VelvetEnemy (3)", 51623421}, // Belt Dropdown - Garbage Disposal Dropoff Velvet
+        {"beautyLevel_Level/OrangeEnemy (1)", 51623422}, // Belt Dropdown - Garbage Disposal Dropoff Orange
+        {"beautyLevel_IckeEnemy (1)", 51623423}, // Belt Dropdown - Garbage Disposal Above Dropoff Icke
+        {"beautyLevel_Level/MilkyEnemy", 51623424}, // Belt Dropdown - Garbage Disposal Above Dropoff Milky
+        {"beautyLevel_RobotEnemy (1)", 51623425}, // Belt Dropdown - Garbage Disposal Above Dropoff G4A
+        {"beautyLevel_Level/LeapyEnemy", 51623426}, // Belt Dropdown - Garbage Disposal Second Disposal Leapy
+        {"beautyLevel_RozaEnemy (3)", 51623427}, // Belt Dropdown - Garbage Disposal Second Disposal Roza
+        {"beautyLevel_IckeEnemy", 51623428}, // Belt Dropdown - Garbage Disposal Second Disposal Icke
+        {"beautyLevel_Level/ChompyEnemy (1)", 51623429}, // Belt Dropdown - Garbage Disposal Second Disposal Chompy
+        {"beautyLevel_Level/BaseEnemy (1)", 51623430}, // Belt Dropdown - Garbage Disposal Second Disposal Experiment
+        {"beautyLevel_VelvetEnemt (2)", 51623431}, // Belt Dropdown - Garbage Disposal Ambush Room Velvet
+        {"beautyLevel_Level/CarverEnemy", 51623432}, // Belt Dropdown - Garbage Disposal Ambush Room Voyager
+        {"beautyLevel_CrystalEnemy (1)", 51623433}, // Belt Dropdown - Garbage Disposal Ambush Room Crystal
+        {"beautyLevel_Level/LeapyEnemy (1)", 51623434}, // Belt Dropdown - Garbage Disposal Ambush Room Leapy
+        {"beautyLevel_Level/ChompyEnemy (2)", 51623435}, // Belt Dropdown - Garbage Disposal Ambush Room Chompy
+        {"beautyLevel_RozaEnemy (1)", 51623436}, // Belt Dropdown - Garbage Disposal Ambush Room Roza
+        {"beautyLevel_Level/MilkyEnemy (1)", 51623437}, // Belt Dropdown - Garbage Disposal Ambush Room Milky
+        {"beautyLevel_RozaEnemy (2)", 51623438}, // Belt Dropdown - Garbage Disposal Exit Funnel Roza
+        {"beautyLevel_AvelynEnemy (1)", 51623439}, // Belt Dropdown - Garbage Disposal Exit Funnel Chik
+        {"beautyLevel_Level/MilkyEnemy (2)", 51623440}, // Belt Dropdown - Garbage Disposal Exit Funnel Milky
+        {"beautyLevel_Level/CarverEnemy (1)", 51623441} // Belt Dropdown - Garbage Disposal Exit Funnel Voyager
     };
     static void Prefix(BodyScript __instance)
     {
