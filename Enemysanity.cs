@@ -229,6 +229,35 @@ class EnemysanityBodyDeathPatch
         {"campaign10_LeapyEnemy (5)", 51623217}, // Weird Technology - Low Gravity Leapy
         {"campaign10_BaseEnemy (9)", 51623218}, // Weird Technology - Low Gravity Experiment 2
         {"campaign10_MilkyEnemy (8)", 51623219}, // Weird Technology - Low Gravity Milky
+        {"campaign11_BaseEnemy (2)", 51623220}, // Foggy Whites - Before Ice Ramp Experiment
+        {"campaign11_RozaEnemy", 51623221}, // Foggy Whites - Ice Valley Roza 1
+        {"campaign11_OrangeEnemy", 51623222}, // Foggy Whites - Ice Valley Orange 1
+        {"campaign11_LeapyEnemy", 51623223}, // Foggy Whites - Ice Valley Leapy
+        {"campaign11_RozaEnemy (2)", 51623224}, // Foggy Whites - Ice Valley Roza 2
+        {"campaign11_ChompyEnemy", 51623225}, // Foggy Whites - Ice Valley Chompy
+        {"campaign11_OrangeEnemy (1)", 51623226}, // Foggy Whites - Ice Valley Orange 2
+        {"campaign11_RozaEnemy (1)", 51623227}, // Foggy Whites - Facility Left Outside Roza
+        {"campaign11_LeapyEnemy (1)", 51623228}, // Foggy Whites - Facility Left Outside Leapy
+        {"campaign11_ChompyEnemy (1)", 51623229}, // Foggy Whites - Facility Left Outside Chompy
+        {"campaign11_BaseEnemy", 51623230}, // Foggy Whites - Facility Left Outside Experiment
+        {"campaign11_MilkyEnemy", 51623231}, // Foggy Whites - Facility Left Rooftop Milky
+        {"campaign11_OrangeEnemy (2)", 51623232}, // Foggy Whites - Facility Left Floor 8 Orange
+        {"campaign11_RozaEnemy (3)", 51623233}, // Foggy Whites - Facility Left Floor 7 Roza
+        {"campaign11_LeapyEnemy (2)", 51623234}, // Foggy Whites - Facility Left Floor 5 Leapy
+        {"campaign11_MilkyEnemy (1)", 51623235}, // Foggy Whites - Facility Left Floor 4 Milky
+        {"campaign11_ChompyEnemy (2)", 51623236}, // Foggy Whites - Facility Left Floor 3 Chompy
+        {"campaign11_BaseEnemy (1)", 51623237}, // Foggy Whites - Facility Left Floor 2 Experiment
+        {"campaign11_BaseEnemy (3)", 51623238}, // Foggy Whites - Facility Valley Experiment
+        {"campaign11_OrangeEnemy (3)", 51623239}, // Foggy Whites - Facility Right Floor 2 Orange
+        {"campaign11_LeapyEnemy (3)", 51623240}, // Foggy Whites - Facility Right Floor 3 Leapy
+        {"campaign11_ChompyEnemy (3)", 51623241}, // Foggy Whites - Facility Right Floor 4 Chompy
+        {"campaign11_MilkyEnemy (2)", 51623242}, // Foggy Whites - Facility Right Floor 5 Milky
+        {"campaign11_RozaEnemy (4)", 51623243}, // Foggy Whites - Facility Right Floor 5 Roza
+        {"campaign11_LeapyEnemy (4)", 51623244}, // Foggy Whites - Facility Right Floor 6 Leapy
+        {"campaign11_BaseEnemy (4)", 51623245}, // Foggy Whites - Facility Right Floor 6 Experiment
+        {"campaign11_RozaEnemy (5)", 51623246}, // Foggy Whites - Facility Right Roof Roza
+        {"campaign11_MilkyEnemy (3)", 51623247}, // Foggy Whites - Facility Right Roof Milky
+        {"campaign11_OrangeEnemy (4)", 51623248}, // Foggy Whites - Facility Right Roof Orange
     };
     static void Prefix(BodyScript __instance)
     {
