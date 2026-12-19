@@ -28,7 +28,7 @@ public class SawianUnlocks : MonoBehaviour
     {
         foreach (BodyScript instance in FindObjectsOfType<BodyScript>())
         {
-            if (UnlockedSawians[instance.swapUnlockIndex] == 1)
+            if (UnlockedSawians[instance.swapUnlockIndex] == 1 && instance.speciesName != "g4a")
             {
                 instance.swappable = true;
             }
