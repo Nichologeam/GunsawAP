@@ -6,6 +6,17 @@ using UnityEngine.SceneManagement;
 
 namespace GunsawAP;
 
+[HarmonyPatch(typeof(MainMenuManager), "ToLevelEditor")]
+// Prevents accessing the level editor when the mod is loaded
+class LevelEditorRemoverPatch
+{
+    static bool Prefix(MainMenuManager __instance)
+    {
+        APCanvas.EnqueueArchipelagoNotification("The level editor is disabled while the Archipelago mod is loaded!", 0);
+        return false;
+    }
+}
+
 [HarmonyPatch(typeof(MissionSelect), "TryLoadMission")]
 // Handles the locking and unlocking of levels
 class MissionLockerPatch
