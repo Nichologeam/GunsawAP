@@ -95,6 +95,8 @@ class Enemysanity(Toggle):
     """
     Adds a location for killing each enemy in a level.
     Recommended if the goal is set to perfection or higher.
+
+    Adds 442 locations.
     """
     display_name = "Enemysanity"
 
