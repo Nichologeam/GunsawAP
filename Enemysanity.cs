@@ -421,9 +421,9 @@ class EnemysanityBodyDeathPatch
         {"beautyLevel_AvelynEnemy", 51623408}, // Belt Dropdown - First Building Chik
         {"beautyLevel_Level/OrangeEnemy", 51623409}, // Belt Dropdown - First Building Rooftop Orange
         {"beautyLevel_RobotEnemy", 51623410}, // Belt Dropdown - Second Building Roof G4A
-        {"beautyLevel_Level/MilkyEnemy", 51623411}, // Belt Dropdown - Second Building Milky
+        {"beautyLevel_Level/MilkyEnemy_183", 51623411}, // Belt Dropdown - Second Building Milky
         {"beautyLevel_ShellyEnemy", 51623412}, // Belt Dropdown - Second Building Shelly
-        {"beautyLevel_Level/CarverEnemy", 51623413}, // Belt Dropdown - Second Building Bottom Floor Voyager
+        {"beautyLevel_Level/CarverEnemy_181", 51623413}, // Belt Dropdown - Second Building Bottom Floor Voyager
         {"beautyLevel_VelvetEnemy (1)", 51623414}, // Belt Dropdown - Second Building Bottom Floor Velvet
         {"beautyLevel_RozaEnemy", 51623415}, // Belt Dropdown - Second Building Bottom Floor Roza
         {"beautyLevel_OrangeEnemy (2)", 51623416}, // Belt Dropdown - Garbage Disposal Roof Orange
@@ -434,7 +434,7 @@ class EnemysanityBodyDeathPatch
         {"beautyLevel_VelvetEnemy (3)", 51623421}, // Belt Dropdown - Garbage Disposal Dropoff Velvet
         {"beautyLevel_Level/OrangeEnemy (1)", 51623422}, // Belt Dropdown - Garbage Disposal Dropoff Orange
         {"beautyLevel_IckeEnemy (1)", 51623423}, // Belt Dropdown - Garbage Disposal Above Dropoff Icke
-        {"beautyLevel_Level/MilkyEnemy", 51623424}, // Belt Dropdown - Garbage Disposal Above Dropoff Milky
+        {"beautyLevel_Level/MilkyEnemy_583", 51623424}, // Belt Dropdown - Garbage Disposal Above Dropoff Milky
         {"beautyLevel_RobotEnemy (1)", 51623425}, // Belt Dropdown - Garbage Disposal Above Dropoff G4A
         {"beautyLevel_Level/LeapyEnemy", 51623426}, // Belt Dropdown - Garbage Disposal Second Disposal Leapy
         {"beautyLevel_RozaEnemy (3)", 51623427}, // Belt Dropdown - Garbage Disposal Second Disposal Roza
@@ -442,7 +442,7 @@ class EnemysanityBodyDeathPatch
         {"beautyLevel_Level/ChompyEnemy (1)", 51623429}, // Belt Dropdown - Garbage Disposal Second Disposal Chompy
         {"beautyLevel_Level/BaseEnemy (1)", 51623430}, // Belt Dropdown - Garbage Disposal Second Disposal Experiment
         {"beautyLevel_VelvetEnemt (2)", 51623431}, // Belt Dropdown - Garbage Disposal Ambush Room Velvet
-        {"beautyLevel_Level/CarverEnemy", 51623432}, // Belt Dropdown - Garbage Disposal Ambush Room Voyager
+        {"beautyLevel_Level/CarverEnemy_522", 51623432}, // Belt Dropdown - Garbage Disposal Ambush Room Voyager
         {"beautyLevel_CrystalEnemy (1)", 51623433}, // Belt Dropdown - Garbage Disposal Ambush Room Crystal
         {"beautyLevel_Level/LeapyEnemy (1)", 51623434}, // Belt Dropdown - Garbage Disposal Ambush Room Leapy
         {"beautyLevel_Level/ChompyEnemy (2)", 51623435}, // Belt Dropdown - Garbage Disposal Ambush Room Chompy
@@ -477,6 +477,10 @@ class EnemysanityBodyDeathPatch
             else
             {
                 enemyIdentity = $"{sceneName}_{enemyName}";
+            }
+            if (enemyIdentity == "beautyLevel_Level/MilkyEnemy" || enemyIdentity == "beautyLevel_Level/CarverEnemy")
+            {
+                enemyIdentity = $"{enemyIdentity}_{__instance.transform.parent.GetSiblingIndex()}"; // there are two enemies with this ID. seperate with Sibling Index.
             }
             if (EnemyLocations.TryGetValue(enemyIdentity, out long locID))
             {
