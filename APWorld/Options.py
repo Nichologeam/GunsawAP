@@ -91,12 +91,20 @@ class GivenLevel(Choice):
     option_belt_dropdown = 16
     default = "random"
 
+class RemovedLevels(ItemDict):
+    """
+    Levels listed in this option will not be included in the Multiworld.
+    """
+    display_name = "Removed Levels"
+    valid_keys = ["Basic Training", "Lock Break", "Box Check", "Green Skies", "Zigzag", "Downdrops", "Crush Forces", "Mount Basins", "Blue Sewers", "Weird Technology", "Foggy Whites", "Rooftops", "Vanished Forts", "Acid Plants", "Trash Containment", "Belt Dropdown"]
+    default = [] # empty
+
 class Enemysanity(Toggle):
     """
     Adds a location for killing each enemy in a level.
     Recommended if the goal is set to perfection or higher.
 
-    Adds 442 locations.
+    Adds 441 locations.
     """
     display_name = "Enemysanity"
 
@@ -169,6 +177,7 @@ class TrapWeights(ItemWeights):
 class GunsawOptions(PerGameCommonOptions):
     GoalRequirement:       GoalRequirement
     GivenLevel:            GivenLevel
+    RemovedLevels:         RemovedLevels
     Enemysanity:           Enemysanity
     Ranksanity:            Ranksanity
     Vehiclesanity:         Vehiclesanity
