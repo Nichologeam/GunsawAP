@@ -119,7 +119,7 @@ sawians = {
 abilities = {
     "Progressive Swap Charge": ItemData(51623050, ItemClassification.progression, 3), # how many times you can swap characters after death
     "Slowmode": ItemData(51623051, ItemClassification.useful),
-    "Telekenesis": ItemData(51623052, ItemClassification.progression)
+    "Telekinesis": ItemData(51623052, ItemClassification.progression)
 }
 
 weapons = { # start with whatever the starting sawian's starting weapon is, the rest are items
