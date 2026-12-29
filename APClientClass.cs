@@ -79,10 +79,12 @@ public class APClientClass
             SawianUnlocks.UnlockedSawians[key] = 0;
         }
         Time.timeScale = 1;
+        Application.runInBackground = false;
     }
 
     public static void HasConnected()
     {
+        Application.runInBackground = true;
         slotdata = session!.DataStorage.GetSlotData(session.Players.ActivePlayer.Slot);
         Startup.Logger.LogMessage("Connnected to Archipelago!");
         dlService = session.CreateDeathLinkService();
