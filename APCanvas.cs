@@ -36,6 +36,7 @@ public class APCanvas : MonoBehaviour
     public TMP_InputField Password;
     public TMP_InputField Slot;
     public Button ConnectButton;
+    private static bool TextProcessing;
     private static GameObject TextNotif;
     private static TMP_Text Text;
     private static GameObject ItemNotif;
@@ -325,7 +326,11 @@ public class APCanvas : MonoBehaviour
         {
             case 0:
                 TextQueue.Enqueue(text);
-                ThreadingHelper.Instance.StartSyncInvoke(() => instance.StartCoroutine(ProcessTextNotif()));
+                if (!TextProcessing)
+                {
+                    TextProcessing = true;
+                    ThreadingHelper.Instance.StartSyncInvoke(() => instance.StartCoroutine(ProcessTextNotif()));
+                }
                 break;
             case 1:
                 ItemQueue.Enqueue(text);
