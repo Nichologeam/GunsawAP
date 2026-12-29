@@ -364,6 +364,7 @@ public class APCanvas : MonoBehaviour
             TextNotif.SetActive(false);
             yield return 0; // one frame of downtime to make it clearer that the next notification is a new one
         }
+        TextProcessing = false;
     }
     private static IEnumerator ProcessItemQueue()
     {
