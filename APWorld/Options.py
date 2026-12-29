@@ -1,7 +1,7 @@
 from typing import List, Dict
 from dataclasses import dataclass
 from worlds.AutoWorld import PerGameCommonOptions
-from Options import Choice, OptionGroup, Toggle, Range, ItemDict, OptionError, StartInventoryPool
+from Options import Choice, OptionGroup, Toggle, Range, ItemDict, OptionError, StartInventoryPool, ItemSet
 
 def create_option_groups() -> List[OptionGroup]:
     option_group_list: List[OptionGroup] = []
@@ -91,13 +91,13 @@ class GivenLevel(Choice):
     option_belt_dropdown = 16
     default = "random"
 
-class RemovedLevels(ItemDict):
+class RemovedLevels(ItemSet):
     """
     Levels listed in this option will not be included in the Multiworld.
     """
     display_name = "Removed Levels"
     valid_keys = ["Basic Training", "Lock Break", "Box Check", "Green Skies", "Zigzag", "Downdrops", "Crush Forces", "Mount Basins", "Blue Sewers", "Weird Technology", "Foggy Whites", "Rooftops", "Vanished Forts", "Acid Plants", "Trash Containment", "Belt Dropdown"]
-    default = [] # empty
+    default = set()
 
 class Enemysanity(Toggle):
     """
