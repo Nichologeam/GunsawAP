@@ -150,7 +150,7 @@ class EnemysanityBodyDeathPatch
         {"campaign8_Level/BaseEnemy (2)", 51623138}, // Mount Basins - Before Third Outpost Experiment
         {"campaign8_Level/LeapyEnemy (3)", 51623139}, // Mount Basins - Before Third Outpost Leapy 2
         {"campaign8_Level/LeapyEnemy (5)", 51623140}, // Mount Basins - Third Outpost First Floor Leapy
-        {"campaign8_Level/OrangeEneny (2)", 51623141}, // Mount Basins - Third Outpost First Floor Orange
+        {"campaign8_Level/OrangeEnemy (2)", 51623141}, // Mount Basins - Third Outpost First Floor Orange
         {"campaign8_Level/MilkyEnemy (3)", 51623142}, // Mount Basins - Third Outpost Second Floor Milky 1
         {"campaign8_Level/BaseEnemy (3)", 51623143}, // Mount Basins - Third Outpost First Floor Experiment 1
         {"campaign8_LeapyEnemy (6)", 51623144}, // Mount Basins - Third Outpost Third Floor Leapy
