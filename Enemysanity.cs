@@ -178,7 +178,7 @@ class EnemysanityBodyDeathPatch
         {"campaign9_BaseEnemy (4)", 51623166}, // Blue Sewers - Pool Dead End Experiment 2
         {"campaign9_MilkyEnemy (1)", 51623167}, // Blue Sewers - Pool Milky
         {"campaign9_LeapyEnemy (2)", 51623168}, // Blue Sewers - Pool Leapy
-        {"campaign9_ChomyEnemy (2)", 51623169}, // Blue Sewers - Pool Chompy 2
+        {"campaign9_ChompyEnemy (2)", 51623169}, // Blue Sewers - Pool Chompy 2
         {"campaign9_ChompyEnemy (3)", 51623170}, // Blue Sewers - Elevator Chompy
         {"campaign9_LeapyEnemy (3)", 51623171}, // Blue Sewers - Elevator Leapy
         {"campaign9_BaseEnemy (5)", 51623172}, // Blue Sewers - Heart Hallway Experiment
