@@ -36,7 +36,7 @@ class MissionLockerPatch
         {10,"Foggy Whites Unlock"},
         {11,"Rooftops Unlock"},
         {12,"Vanished Forts Unlock"},
-        {13,"Acid Plants Unlock"},
+        {13,"Acid Plant Unlock"},
         {14,"Trash Containment Unlock"},
         {15,"Belt Dropdown Unlock"},
     };
