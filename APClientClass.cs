@@ -72,6 +72,8 @@ public class APClientClass
         goalLevel = -1;
         enemysanity = false;
         UnlockedLevels.Clear();
+        LevitatorPatch.hasLevitator = false;
+        SlowmodePatch.hasSlowmode = false;
         foreach (int key in SawianUnlocks.UnlockedSawians.Keys.ToList())
         {
             SawianUnlocks.UnlockedSawians[key] = 0;
@@ -250,6 +252,12 @@ public class APClientClass
                 {
                     case "Extra Swap Charge":
                         if (GameManager.main) GameManager.main.swapAmount++; // TODO: don't let this go above maximum amount of "Progressive Swap Charge" items received
+                        break;
+                    case "Telekinesis":
+                        LevitatorPatch.hasLevitator = true;
+                        break;
+                    case "Slowmode":
+                        SlowmodePatch.hasSlowmode = true;
                         break;
                     default:
                         Startup.Logger.LogWarning($"{item.ItemName} is unhandled!");
