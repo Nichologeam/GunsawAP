@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 def set_rules(world: "GunsawWorld"):
     options = world.options
     
-    world.set_completion_rule(CanReachRegion("Acid Plants"))
+    world.set_completion_rule(CanReachRegion("Acid Plant"))
     return
     if options.GoalRequirement == 1: # Reach Depth: requires reaching the specified depth
         world.set_completion_rule(CanReachLocation(f"Depth Milestone - {options.GoalDepth.value}m"))

@@ -94,7 +94,7 @@ levels = {
     "Foggy Whites Unlock": ItemData(51623010, ItemClassification.progression),
     "Rooftops Unlock": ItemData(51623011, ItemClassification.progression),
     "Vanished Forts Unlock": ItemData(51623012, ItemClassification.progression),
-    "Acid Plants Unlock": ItemData(51623013, ItemClassification.progression),
+    "Acid Plant Unlock": ItemData(51623013, ItemClassification.progression),
     "Trash Containment Unlock": ItemData(51623014, ItemClassification.progression),
     "Belt Dropdown Unlock": ItemData(51623015, ItemClassification.progression)
 }

@@ -86,7 +86,7 @@ class GivenLevel(Choice):
     option_foggy_whites = 11
     option_rooftops = 12
     option_vanished_forts = 13
-    option_acid_plants = 14
+    option_acid_plant = 14
     option_trash_containment = 15
     option_belt_dropdown = 16
     default = "random"
@@ -96,7 +96,7 @@ class RemovedLevels(ItemSet):
     Levels listed in this option will not be included in the Multiworld.
     """
     display_name = "Removed Levels"
-    valid_keys = ["Basic Training", "Lock Break", "Box Check", "Green Skies", "Zigzag", "Downdrops", "Crush Forces", "Mount Basins", "Blue Sewers", "Weird Technology", "Foggy Whites", "Rooftops", "Vanished Forts", "Acid Plants", "Trash Containment", "Belt Dropdown"]
+    valid_keys = ["Basic Training", "Lock Break", "Box Check", "Green Skies", "Zigzag", "Downdrops", "Crush Forces", "Mount Basins", "Blue Sewers", "Weird Technology", "Foggy Whites", "Rooftops", "Vanished Forts", "Acid Plant", "Trash Containment", "Belt Dropdown"]
     default = set()
 
 class Enemysanity(Toggle):

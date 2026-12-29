@@ -24,7 +24,7 @@ class LevelType(IntEnum):
     FoggyWhites = 11
     Rooftops = 12
     VanishedForts = 13
-    AcidPlants = 14
+    AcidPlant = 14
     TrashContainment = 15
     BeltDropdown = 16
 
@@ -42,7 +42,7 @@ level_type_to_name = {
     LevelType.FoggyWhites:              "Foggy Whites Unlock",
     LevelType.Rooftops:                 "Rooftops Unlock",
     LevelType.VanishedForts:            "Vanished Forts Unlock",
-    LevelType.AcidPlants:               "Acid Plants Unlock",
+    LevelType.AcidPlant:                "Acid Plant Unlock",
     LevelType.TrashContainment:         "Trash Containment Unlock",
     LevelType.BeltDropdown:             "Belt Dropdown Unlock"
 }
