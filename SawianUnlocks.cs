@@ -50,3 +50,22 @@ public class SawianUnlocks : MonoBehaviour
         }
     }
 }
+
+[HarmonyPatch(typeof(NameReader), "RandomName")]
+// Adds the aliases of other slots in the Multiworld to the possible names of Sawians
+class SlotAliasNamePatch
+{
+    public static bool addAliases = true;
+    static void Postfix(NameReader __instance, ref string __result)
+    {
+        if (addAliases && Random.Range(0f, 1f) < 0.03f)
+        {
+            string name = APClientClass.session.Players.GetPlayerAlias(Random.RandomRangeInt(0, APClientClass.session.Players.Players.Count));
+            if (name == APClientClass.session.Players.ActivePlayer.Alias)
+            {
+                return;
+            }
+            __result = name;
+        }
+    }
+}
