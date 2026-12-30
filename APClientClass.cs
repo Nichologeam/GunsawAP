@@ -313,6 +313,7 @@ public class APClientClass
         }
         APCanvas.UpdateGUIDescriptions();
         SawianUnlocks.UpdatePlayerPrefs();
+        VehiclesanityEnterPatch.CheckForVehicles();
         if (session is null) return;
         if (session?.Socket is null || !session.Socket.Connected) return;
         NextSend -= Time.deltaTime;

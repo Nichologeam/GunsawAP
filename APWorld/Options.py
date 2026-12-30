@@ -154,6 +154,8 @@ class Vehiclesanity(Toggle):
     Adds locations for finding each vehicle in the game (Golf Carts, Go-Karts, etc.)
     If the vehicle can be entered, the location will be checked by getting in the vehicle.
     Otherwise, simply getting near the vehicle will check its location.
+
+    Adds 15 locations.
     """
     display_name = "Vehiclesanity"
 

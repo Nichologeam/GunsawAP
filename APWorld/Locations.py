@@ -478,10 +478,22 @@ enemysanity_locations = { # usually in the natural order the enemy is encountere
 }
 
 vehiclesanity_locations = {
-    "Basic Training - Beneath Facility Golf Cart 1": LocData(51623450, "Basic Training Underside"),
-    "Basic Training - Beneath Facility Golf Cart 2": LocData(51623451, "Basic Training Underside"),
-    "Basic Training - Beneath Facility Go-Kart": LocData(51623452, "Basic Training Underside"),
-    "Lock Break - Starting Area Golf Cart": LocData(51623453, "Lock Break"),
+    "Basic Training - Beneath Facility Golf Cart 1": LocData(51623450, "BT Bottom Entrance"),
+    "Basic Training - Beneath Facility Golf Cart 2": LocData(51623451, "BT Bottom Entrance"),
+    "Basic Training - Beneath Facility Go-Kart": LocData(51623452, "BT Final Ramp"),
+    "Lock Break - Starting Area Golf Cart": LocData(51623453, "LB Entrance"), # unenterable
+    "Zigzag - Outside Golf Cart": LocData(51623454, "Z Outside"),
+    "Mount Basins - Starting Golf Cart": LocData(51623455, "MB Entrance"),
+    "Mount Basins - Hunter Golf Cart": LocData(51623456, "MB Entrance"), # unenterable
+    "Mount Basins - Hunter Go-Kart": LocData(51623457, "MB Entrance"), # unenterable
+    "Weird Technology - Deep Lake Go-Kart": LocData(51623458, "WT Deep Lake"),
+    "Foggy Whites - Starting Golf Cart": LocData(51623459, "FW Entrance"),
+    "Foggy Whites - Ending Golf Cart": LocData(51623460, "FW Exit"),
+    "Rooftops - Descending Pillars Go-Kart": LocData(51623461, "R Descending Rooftops"),
+    #"Rooftops - Suspended Go-Kart": LocData(51623462, "R Descending Rooftops"), Really stupid to actually get, so it's being excluded from the AP
+    "Vanished Forts - Starting Golf Cart": LocData(51623463, "VF Entrance"),
+    "Vanished Forts - Ice Pool Golf Cart": LocData(51623464, "VF Ice Pool"),
+    "Vanished Forts - Ending Golf Cart": LocData(51623465, "VF Exit")
 }
 ranksanity_locations = {
     "Basic Training - Completion": LocData(51623600, "BT Exit"),
