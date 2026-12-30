@@ -58,6 +58,7 @@ class StartingWeaponDropPatch
 {
     static void Postfix(PlayerScript __instance)
     {
+        if (!APClientClass.weaponUnlocks) return;
         if (__instance.bodyScript == null) return; // unsure how this would ever happen, but better safe than sorry
         if (__instance.bodyScript.weapon == null) return;
         if (!APClientClass.UnlockedWeapons.Contains($"Weapon - {__instance.bodyScript.weapon.stats.name}"))
