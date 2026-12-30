@@ -60,7 +60,7 @@ class SlotAliasNamePatch
     {
         if (addAliases && Random.Range(0f, 1f) < 0.03f)
         {
-            string name = APClientClass.session.Players.GetPlayerAlias(Random.RandomRangeInt(0, APClientClass.session.Players.Players.Count));
+            string name = APClientClass.session.Players.GetPlayerAlias(Random.RandomRangeInt(1, APClientClass.session.Players.Players.Count)); // exclude Server (slot 0)
             if (name == APClientClass.session.Players.ActivePlayer.Alias)
             {
                 return;
