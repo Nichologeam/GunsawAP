@@ -7,7 +7,7 @@ from .Locations import get_location_names, get_total_locations
 from .Items import create_item, create_itempool, item_table, filler_items, junk_weights
 from .Options import GunsawOptions, gunsaw_option_groups
 from .Regions import create_regions
-from .Types import LevelType, level_type_to_name, GunsawItem, sawian_to_name
+from .Types import LevelType, level_type_to_name, GunsawItem, sawian_to_name, sawian_to_weapon
 from .Rules import set_rules
 
 class GunsawWeb(WebWorld):
@@ -52,10 +52,8 @@ class GunsawWorld(World):
                 Change the goal level or remove the goal level from the Removed Levels option!
                 """)
         self.multiworld.push_precollected(create_item(self, starting_level_name))
-
-        starting_sawian_name = sawian_to_name[self.options.StartingSawian.value]
-        self.multiworld.push_precollected(create_item(self, starting_sawian_name))
-        # insert switch case to give starting weapon based on starting sawian  
+        self.multiworld.push_precollected(create_item(self, sawian_to_name[self.options.StartingSawian.value]))
+        self.multiworld.push_precollected(create_item(self, sawian_to_weapon[self.options.StartingSawian.value]))
     
     def set_rules(self):
         set_rules(self)
@@ -86,6 +84,7 @@ class GunsawWorld(World):
             "Ranksanity":          self.options.Ranksanity.value,
             "Vehiclesanity":       self.options.Vehiclesanity.value,
             "StartingSawian":      self.options.StartingSawian.value,
+            "WeaponUnlocks":       self.options.WeaponUnlocks.value,
             "APWorldVersion":      "v0.0.1",
 
             "Seed": self.multiworld.seed_name,
@@ -117,6 +116,7 @@ class GunsawWorld(World):
         self.options.Ranksanity.value = slot_data["Ranksanity"]
         self.options.Vehiclesanity.value = slot_data["Vehiclesanity"]
         self.options.StartingSawian.value = slot_data["StartingSawian"]
+        self.options.WeaponUnlocks.value = slot_data["WeaponUnlocks"]
 
         return slot_data
     

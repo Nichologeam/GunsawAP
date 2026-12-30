@@ -181,6 +181,15 @@ class StartingSawian(Choice):
     option_dune = 14
     default = "random"
 
+class WeaponUnlocks(Toggle):
+    """
+    Start only being able to pick up and use the weapon of your starting Sawian.
+    The rest turn into items in the Multiworld.
+
+    Adds 34 items.
+    """
+    display_name = "Weapon Unlocks"
+
 class TrapPercentage(Range):
     """
     Globally changes how many filler items are replaced with traps. For specific item weights, see the next option.
@@ -209,6 +218,7 @@ class GunsawOptions(PerGameCommonOptions):
     Ranksanity:            Ranksanity
     Vehiclesanity:         Vehiclesanity
     StartingSawian:        StartingSawian
+    WeaponUnlocks:         WeaponUnlocks
     TrapPercentage:        TrapPercentage
     TrapWeights:           TrapWeights
     start_inventory_from_pool:StartInventoryPool
@@ -216,7 +226,7 @@ class GunsawOptions(PerGameCommonOptions):
 gunsaw_option_groups = [
     OptionGroup("Goal", [GoalRequirement, GivenLevel]),
     OptionGroup("Locations", [Enemysanity, Ranksanity, Vehiclesanity]),
-    OptionGroup("Items", [StartingSawian]),
+    OptionGroup("Items", [StartingSawian, WeaponUnlocks]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights])
     #OptionGroup("Cross-Game Interactions", [EnergyLink, SleepLink, Gifting])
 ]

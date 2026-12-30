@@ -1,14 +1,14 @@
 from Options import OptionError
 from BaseClasses import ItemClassification
 
-from .Types import ItemData, GunsawItem, sawian_to_name, level_type_to_name
+from .Types import ItemData, GunsawItem, sawian_to_name, sawian_to_weapon, level_type_to_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from . import GunsawWorld
 
-#def sawian_items_enabled(world: "GunsawWorld") -> bool:
-    #return bool(world.options.UnlockSawians.value)
+def weapon_items_enabled(world: "GunsawWorld") -> bool:
+    return bool(world.options.WeaponUnlocks.value)
 
 def create_item(world: "GunsawWorld", name: str) -> GunsawItem:
     item_data = item_table.get(name)
@@ -50,8 +50,11 @@ def create_itempool(world: "GunsawWorld") -> list["GunsawItem"]:
             pool.append(create_item(world, ability))
 
     # --- Weapons ---
-    for gun in weapons.keys():
-        pool.append(create_item(world, gun))
+    if weapon_items_enabled:
+        for gun in weapons.keys():
+            if gun == sawian_to_weapon[world.options.StartingSawian.value]:
+                continue # starting weapon, don't add again
+            pool.append(create_item(world, gun))
 
     if total_locations < len(pool):
         raise OptionError(f"""
@@ -126,8 +129,42 @@ abilities = {
     "Telekinesis": ItemData(51623052, ItemClassification.progression)
 }
 
-weapons = { # start with whatever the starting sawian's starting weapon is, the rest are items
-    "gun": ItemData(51623100, ItemClassification.progression),
+weapons = { # ordered alphabetically by internal name
+    "Weapon - Govenor": ItemData(51623100, ItemClassification.progression),
+    "Weapon - Assault rifle": ItemData(51623101, ItemClassification.progression),
+    "Weapon - Bullpup rifle": ItemData(51623102, ItemClassification.progression),
+    "Weapon - Tactical SMG": ItemData(51623103, ItemClassification.progression),
+    "Weapon - Heavy Rifle": ItemData(51623104, ItemClassification.progression),
+    "Weapon - Derringer": ItemData(51623105, ItemClassification.progression),
+    "Weapon - Spec-ops rifle": ItemData(51623106, ItemClassification.progression),
+    "Weapon - Carbine": ItemData(51623107, ItemClassification.progression),
+    "Weapon - Garrand": ItemData(51623108, ItemClassification.progression),
+    "Weapon - Light pistol": ItemData(51623109, ItemClassification.progression),
+    "Weapon - Grenade Launcher": ItemData(51623110, ItemClassification.progression),
+    "Weapon - Magnum": ItemData(51623111, ItemClassification.progression),
+    "Weapon - Prototype": ItemData(51623112, ItemClassification.progression),
+    "Weapon - Tactical rifle": ItemData(51623113, ItemClassification.progression),
+    "Weapon - Old rifle": ItemData(51623114, ItemClassification.progression),
+    "Weapon - Mini SMG": ItemData(51623115, ItemClassification.progression),
+    "Weapon - Operator": ItemData(51623116, ItemClassification.progression),
+    "Weapon - PDW": ItemData(51623117, ItemClassification.progression),
+    "Weapon - Pistol": ItemData(51623118, ItemClassification.progression),
+    "Weapon - Papasha": ItemData(51623119, ItemClassification.progression),
+    "Weapon - Revolver": ItemData(51623120, ItemClassification.progression),
+    "Weapon - Rocket Launcher": ItemData(51623121, ItemClassification.progression),
+    "Weapon - Full-auto shotgun": ItemData(51623122, ItemClassification.progression),
+    "Weapon - Sawed Off": ItemData(51623123, ItemClassification.progression),
+    "Weapon - Semi-auto shotgun": ItemData(51623124, ItemClassification.progression),
+    "Weapon - Machine pistol": ItemData(51623125, ItemClassification.progression),
+    "Weapon - SMG": ItemData(51623126, ItemClassification.progression),
+    "Weapon - Sniper rifle": ItemData(51623127, ItemClassification.progression),
+    "Weapon - Rapid-fire revolver": ItemData(51623128, ItemClassification.progression),
+    "Weapon - Marksman rifle": ItemData(51623129, ItemClassification.progression),
+    "Weapon - Stench Gun": ItemData(51623130, ItemClassification.progression),
+    "Weapon - Makeshift rifle": ItemData(51623131, ItemClassification.progression),
+    "Weapon - Rectangle Gun": ItemData(51623132, ItemClassification.progression),
+    "Weapon - Trench Sweeper": ItemData(51623133, ItemClassification.progression),
+    "Weapon - Vitya": ItemData(51623134, ItemClassification.progression)
 }
 
 filler_items = { # placeholder names

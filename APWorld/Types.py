@@ -64,6 +64,23 @@ sawian_to_name = {
     14: "Sawian - Dune"
 }
 
+sawian_to_weapon = {
+    1: "Weapon - Pistol",
+    2: "Weapon - Sawed Off",
+    3: "Weapon - Revolver",
+    4: "Weapon - Derringer",
+    5: "Weapon - Machine pistol",
+    6: "Weapon - Light pistol",
+    7: "Weapon - Governor",
+    8: "Weapon - Sawed Off",
+    9: "Weapon - Mini SMG",
+    10: "Weapon - Sawed Off",
+    11: "Weapon - SMG",
+    12: "Weapon - Rapid-fire revolver",
+    13: "Weapon - Machine pistol",
+    14: "Weapon - Rapid-fire revolver"
+}
+
 class ItemData(NamedTuple):
     ap_code: Optional[int]
     classification: ItemClassification

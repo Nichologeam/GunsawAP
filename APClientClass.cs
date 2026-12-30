@@ -24,9 +24,11 @@ public class APClientClass
     public static ArchipelagoSession? session;
     public static DeathLinkService? dlService;
     public static List<string> UnlockedLevels = new List<string>();
+    public static List<string> UnlockedWeapons = new List<string>();
     public static int selectedGoal;
     public static int goalLevel = -1;
     public static bool enemysanity = false;
+    public static bool weaponUnlocks = false;
 
     public static string[]? TryConnect(string address, string slot, string? password)
     {
@@ -108,6 +110,10 @@ public class APClientClass
             {
                 enemysanity = Convert.ToBoolean(enemy);
             }
+            if (slotdata.TryGetValue("WeaponUnlocks", out var weapon))
+            {
+                weaponUnlocks = Convert.ToBoolean(weapon);
+            }
             if (slotdata.TryGetValue("APWorldVersion", out object serverVersion))
             {
                 serverVersion = Convert.ToString(serverVersion);
@@ -173,6 +179,11 @@ public class APClientClass
             if (item.ItemName.EndsWith(" Unlock"))
             {
                 UnlockedLevels.Add(item.ItemName);
+                processed = true;
+            }
+            if (item.ItemName.StartsWith("Weapon - "))
+            {
+                UnlockedWeapons.Add(item.ItemName);
                 processed = true;
             }
             if (item.ItemName.StartsWith("Sawian - "))
@@ -264,7 +275,7 @@ public class APClientClass
                         break;
                     default:
                         Startup.Logger.LogWarning($"{item.ItemName} is unhandled!");
-                        //APCanvas.EnqueueArchipelagoNotification(item.ItemName + " is unhandled!", 3);
+                        APCanvas.EnqueueArchipelagoNotification(item.ItemName + " is unhandled!", 3);
                         break;
                 }
             }
