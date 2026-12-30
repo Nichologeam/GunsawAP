@@ -44,7 +44,13 @@ class GunsawWorld(World):
     def generate_early(self):
         self.interpret_slot_data(None)
 
-        starting_level_name = level_type_to_name[LevelType(self.random.randint(1, 14))]
+        starting_level_name = level_type_to_name[self.options.StartingMission.value]
+        if starting_level_name.removesuffix(" Unlock") in self.options.RemovedLevels.value:
+            raise OptionError(f"""
+                ----- Gunsaw -----
+                {self.multiworld.player_name[self.player]} has their goal level set to a removed one!
+                Change the goal level or remove the goal level from the Removed Levels option!
+                """)
         self.multiworld.push_precollected(create_item(self, starting_level_name))
 
         starting_sawian_name = sawian_to_name[self.options.StartingSawian.value]
@@ -74,6 +80,8 @@ class GunsawWorld(World):
         slot_data: Dict[str, object] = {
             "Goal":                self.options.GoalRequirement.value,
             "GoalLevel":           self.options.GivenLevel.value,
+            "StartingMission":     self.options.StartingMission.value,
+            "RemovedLevels":       self.options.RemovedLevels.value,
             "Enemysanity":         self.options.Enemysanity.value,
             "Ranksanity":          self.options.Ranksanity.value,
             "Vehiclesanity":       self.options.Vehiclesanity.value,
@@ -87,18 +95,8 @@ class GunsawWorld(World):
         return slot_data
 
     def extend_hint_information(self, hint_data: Dict[int, Dict[int, str]]):
-        # Most APWorlds have this set to be dynamic based on entrance
-        # C:U doesn't have Entrance Randomization, nor would it really ever work for the game
-        # I'm fine with just making a list here, especially since there isn't that many anyway
         hint_data[self.player] = {
-            22318050: "Overgrown Depths",
-            22318363: "Overgrown Depths",
-            22318364: "Overgrown Depths",
-            22318366: "WHERE WE MUST REACH",
-            22319050: "the Training Lab",
-            22319051: "the Training Lab",
-            22319052: "the Training Lab",
-            22319053: "the Training Lab",
+            22318050: "Overgrown Depths"
         }
     
     def interpret_slot_data(self, slot_data: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]: # Universal Tracker integration
@@ -113,6 +111,8 @@ class GunsawWorld(World):
         
         self.options.GoalRequirement.value = slot_data["Goal"]
         self.options.GivenLevel.value = slot_data["GoalLevel"]
+        self.options.StartingMission.value = slot_data["StartingMission"]
+        self.options.RemovedLevels.value = slot_data["RemovedLevels"]
         self.options.Enemysanity.value = slot_data["Enemysanity"]
         self.options.Ranksanity.value = slot_data["Ranksanity"]
         self.options.Vehiclesanity.value = slot_data["Vehiclesanity"]

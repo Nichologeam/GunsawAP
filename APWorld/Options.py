@@ -99,6 +99,30 @@ class RemovedLevels(ItemSet):
     valid_keys = ["Basic Training", "Lock Break", "Box Check", "Green Skies", "Zigzag", "Downdrops", "Crush Forces", "Mount Basins", "Blue Sewers", "Weird Technology", "Foggy Whites", "Rooftops", "Vanished Forts", "Acid Plant", "Trash Containment", "Belt Dropdown"]
     default = set()
 
+class StartingMission(Choice):
+    """
+    What level should be given to start?
+    Cannot be a removed level.
+    """
+    display_name = "Starting Level"
+    option_basic_training = 1
+    option_lock_break = 2
+    option_box_check = 3
+    option_green_skies = 4
+    option_zigzag = 5
+    option_downdrops = 6
+    option_crush_forces = 7
+    option_mount_basins = 8
+    option_blue_sewers = 9
+    option_weird_technology = 10
+    option_foggy_whites = 11
+    option_rooftops = 12
+    option_vanished_forts = 13
+    option_acid_plant = 14
+    option_trash_containment = 15
+    option_belt_dropdown = 16
+    default = "random"
+
 class Enemysanity(Toggle):
     """
     Adds a location for killing each enemy in a level.
@@ -177,6 +201,7 @@ class TrapWeights(ItemWeights):
 class GunsawOptions(PerGameCommonOptions):
     GoalRequirement:       GoalRequirement
     GivenLevel:            GivenLevel
+    StartingMission:       StartingMission
     RemovedLevels:         RemovedLevels
     Enemysanity:           Enemysanity
     Ranksanity:            Ranksanity

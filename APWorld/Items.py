@@ -1,7 +1,7 @@
 from Options import OptionError
 from BaseClasses import ItemClassification
 
-from .Types import ItemData, GunsawItem
+from .Types import ItemData, GunsawItem, sawian_to_name, level_type_to_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -33,10 +33,14 @@ def create_itempool(world: "GunsawWorld") -> list["GunsawItem"]:
 
     # --- Levels ---
     for level in levels.keys():
+        if level == level_type_to_name[world.options.StartingMission.value]:
+            continue # starting mission, don't add again
         pool.append(create_item(world, level))
 
     # --- Sawians ---
     for sawian_name in sawians.keys():
+        if sawian_name == sawian_to_name[world.options.StartingSawian.value]:
+            continue # starting sawian, don't add again
         item = create_item(world, sawian_name)
         pool.append(item)
 
