@@ -1,7 +1,10 @@
 from BaseClasses import Region
-from .Types import GunsawLocation
-from .Locations import location_table, is_valid_location
+from collections import Counter
 from typing import TYPE_CHECKING
+
+from .Types import GunsawLocation
+from .Locations import location_table, is_valid_location, ranksanity_locations
+from .Rules import CanGetRank
 from rule_builder.rules import Has, HasAny, HasAnyCount, HasAll, True_, OptionFilter, CanReachRegion
 
 if TYPE_CHECKING:
@@ -288,8 +291,11 @@ def create_region(world: "GunsawWorld", name: str) -> Region:
         location = GunsawLocation(world.player, key, data.ap_code, reg)
         rule = True_()
 
-        if key in ("Basic Training - C-Rank", "Basic Training - B-Rank", "Basic Training - A-Rank", "Basic Training - U-Rank", "Basic Training - X-Rank"):
-            rule = CanReachRegion("BT Vents") # can reach and complete the underside
+        if key in ranksanity_locations and not key.endswith("Completion"):
+            level, rank_name = key.split(" - ", 1)
+            rank = rank_name[0]
+
+            rule = CanGetRank(level, rank)
 
         world.set_rule(location, rule)
         reg.locations.append(location)

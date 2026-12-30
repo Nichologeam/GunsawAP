@@ -7,7 +7,7 @@ from .Locations import get_location_names, get_total_locations
 from .Items import create_item, create_itempool, item_table, filler_items, junk_weights
 from .Options import GunsawOptions, gunsaw_option_groups
 from .Regions import create_regions
-from .Types import LevelType, level_type_to_name, GunsawItem, sawian_to_name, sawian_to_weapon
+from .Types import level_type_to_name, GunsawItem, sawian_to_name, sawian_to_weapon
 from .Rules import set_rules
 
 class GunsawWeb(WebWorld):
