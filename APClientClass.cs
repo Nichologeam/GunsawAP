@@ -88,6 +88,7 @@ public class APClientClass
         slotdata = session!.DataStorage.GetSlotData(session.Players.ActivePlayer.Slot);
         Startup.Logger.LogMessage("Connnected to Archipelago!");
         dlService = session.CreateDeathLinkService();
+        dlService.OnDeathLinkReceived += DeathLinkHandler.HandleDeathLink;
         APCanvas.instance.Subscribe();
         if (slotdata != null && session != null)
         {
