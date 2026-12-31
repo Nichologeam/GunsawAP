@@ -1,7 +1,7 @@
 from typing import List, Dict
 from dataclasses import dataclass
 from worlds.AutoWorld import PerGameCommonOptions
-from Options import Choice, OptionGroup, Toggle, Range, ItemDict, OptionError, StartInventoryPool, ItemSet
+from Options import Choice, OptionGroup, Toggle, Range, ItemDict, OptionError, StartInventoryPool, OptionSet
 
 def create_option_groups() -> List[OptionGroup]:
     option_group_list: List[OptionGroup] = []
@@ -70,7 +70,8 @@ class GoalRequirement(Choice):
 
 class GivenLevel(Choice):
     """
-    If the goal is set to a given level, which level is it? Ignored otherwise.
+    If the goal is set to Given Level, which level is it?
+    Ignored otherwise.
     """
     display_name = "Given Level"
     option_basic_training = 1
@@ -91,9 +92,11 @@ class GivenLevel(Choice):
     option_belt_dropdown = 16
     default = "random"
 
-class RemovedLevels(ItemSet):
+class RemovedLevels(OptionSet):
     """
     Levels listed in this option will not be included in the Multiworld.
+    Cannot include your goal level if your goal is Given Level.
+    If your goal is Main Levels or All Levels, this removes that level from the requirement to goal.
     """
     display_name = "Removed Levels"
     valid_keys = ["Basic Training", "Lock Break", "Box Check", "Green Skies", "Zigzag", "Downdrops", "Crush Forces", "Mount Basins", "Blue Sewers", "Weird Technology", "Foggy Whites", "Rooftops", "Vanished Forts", "Acid Plant", "Trash Containment", "Belt Dropdown"]
@@ -135,7 +138,10 @@ class Enemysanity(Toggle):
 class Ranksanity(Choice):
     """
     Adds locations for reaching each rank on each level.
-    A location will be added to the selected rank and all ranks below for all levels.
+    A location will be added to the selected rank and all ranks below for all non-removed levels.
+
+    A rank will be in logic when the amount of enemies to achieve the rank are reachable.
+    Logic assumes a weapon accuracy and damage ratio of 50%.
 
     Adds 16 locations per rank.
     """
@@ -224,7 +230,7 @@ class GunsawOptions(PerGameCommonOptions):
     start_inventory_from_pool:StartInventoryPool
 
 gunsaw_option_groups = [
-    OptionGroup("Goal", [GoalRequirement, GivenLevel]),
+    OptionGroup("Goal", [GoalRequirement, GivenLevel, StartingMission, RemovedLevels]),
     OptionGroup("Locations", [Enemysanity, Ranksanity, Vehiclesanity]),
     OptionGroup("Items", [StartingSawian, WeaponUnlocks]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights])
