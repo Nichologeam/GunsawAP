@@ -44,21 +44,23 @@ class GunsawWorld(World):
     def generate_early(self):
         self.interpret_slot_data(None)
 
-        # these two RemovedLevels checks account for over 75% of fuzzer ignores in my testing
-        given_level_name = level_type_to_name[self.options.GivenLevel.value]
-        if given_level_name.removesuffix(" Unlock") in self.options.RemovedLevels.value:
+        available_levels = [
+            level_id for level_id, level_name in level_type_to_name.items()
+            if level_name.removesuffix(" Unlock") not in self.options.RemovedLevels.value
+        ]
+        if not available_levels:
             raise OptionError(f"""
                 ----- Gunsaw -----
-                {self.multiworld.player_name[self.player]} has their goal level set to a removed one!
-                Change the goal level or remove the goal level from the Removed Levels option!
-            """)
-        starting_level_name = level_type_to_name[self.options.StartingMission.value]
-        if starting_level_name.removesuffix(" Unlock") in self.options.RemovedLevels.value:
-            raise OptionError(f"""
-                ----- Gunsaw -----
-                {self.multiworld.player_name[self.player]} has their starting level set to a removed one!
-                Change the starting level or remove the starting level from the Removed Levels option!
+                {self.multiworld.player_name[self.player]} has all of their levels marked as removed!
+                Remove some levels from the Removed Levels option!
                 """)
+        if self.options.GivenLevel.value not in available_levels and self.options.GoalRequirement.value in (1, 2, 3, 4, 5, 6):
+            print(f"Gunsaw: {self.multiworld.player_name[self.player]} has their goal level set to a removed level. Re-randomizing goal level...")
+            self.options.GivenLevel.value = self.random.choice(available_levels)
+        if self.options.StartingMission.value not in available_levels:
+            print(f"Gunsaw: {self.multiworld.player_name[self.player]} has their starting level set to a removed level. Re-randomizing starting level...")
+            self.options.StartingMission.value = self.random.choice(available_levels)
+        starting_level_name = level_type_to_name[self.options.StartingMission.value]
         self.multiworld.push_precollected(create_item(self, starting_level_name))
         self.multiworld.push_precollected(create_item(self, sawian_to_name[self.options.StartingSawian.value]))
         self.multiworld.push_precollected(create_item(self, sawian_to_weapon[self.options.StartingSawian.value]))
