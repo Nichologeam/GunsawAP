@@ -53,11 +53,11 @@ def set_rules(world: "GunsawWorld"):
         case 3: # Brutal Given Level
             world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "X"))
         case 4: # Complete Given Level With All
-            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "D") & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "D") & HasAll(*ALL_SAWIANS))
         case 5: # Perfect Given Level With All
-            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "U") & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "U") & HasAll(*ALL_SAWIANS))
         case 6: # Brutal Given Level With All
-            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "X") & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "X") & HasAll(*ALL_SAWIANS))
         case 7: # Complete Main Levels
             rule = True_()
             for level in given_level_to_name.values():
@@ -81,19 +81,19 @@ def set_rules(world: "GunsawWorld"):
             for level in given_level_to_name.values():
                 if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
                     rule = rule & CanGetRank(level, "D")
-            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(rule & HasAll(*ALL_SAWIANS))
         case 11: # Perfect Main Levels With All
             rule = True_()
             for level in given_level_to_name.values():
                 if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
                     rule = rule & CanGetRank(level, "U")
-            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(rule & HasAll(*ALL_SAWIANS))
         case 12: # Brutal Main Levels With All
             rule = True_()
             for level in given_level_to_name.values():
                 if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
                     rule = rule & CanGetRank(level, "X")
-            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(rule & HasAll(*ALL_SAWIANS))
         case 13: # Complete All Levels
             rule = True_()
             for level in given_level_to_name.values():
@@ -117,19 +117,19 @@ def set_rules(world: "GunsawWorld"):
             for level in given_level_to_name.values():
                 if level not in options.RemovedLevels.value:
                     rule = rule & CanGetRank(level, "D")
-            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(rule & HasAll(*ALL_SAWIANS))
         case 17: # Perfect All Levels With All
             rule = True_()
             for level in given_level_to_name.values():
                 if level not in options.RemovedLevels.value:
                     rule = rule & CanGetRank(level, "U")
-            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(rule & HasAll(*ALL_SAWIANS))
         case 18: # Brutal All Levels With All
             rule = True_()
             for level in given_level_to_name.values():
                 if level not in options.RemovedLevels.value:
                     rule = rule & CanGetRank(level, "X")
-            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+            world.set_completion_rule(rule & HasAll(*ALL_SAWIANS))
 
 LEVEL_ENEMIES = {
     "Basic Training": {

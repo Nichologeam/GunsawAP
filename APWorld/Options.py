@@ -95,6 +95,8 @@ class GivenLevel(Choice):
 class RemovedLevels(OptionSet):
     """
     Levels listed in this option will not be included in the Multiworld.
+    You can still receive the level access item, but there will be no locations inside the level.
+
     Cannot include your goal level if your goal is Given Level.
     If your goal is Main Levels or All Levels, this removes that level from the requirement to goal.
     """
@@ -128,16 +130,17 @@ class StartingMission(Choice):
 
 class Enemysanity(Toggle):
     """
-    Adds a location for killing each enemy in a level.
-    Recommended if the goal is set to perfection or higher.
+    Adds a location for killing each enemy in a level. Respects the Removed Levels option.
+    It is highly recommended to keep this enabled to avoid restrictive starts and FillErrors.
 
     Adds 441 locations.
     """
     display_name = "Enemysanity"
+    default = True
 
 class Ranksanity(Choice):
     """
-    Adds locations for reaching each rank on each level.
+    Adds locations for reaching each rank on each level. Respects the Removed Levels option.
     A location will be added to the selected rank and all ranks below for all non-removed levels.
 
     A rank will be in logic when the amount of enemies to achieve the rank are reachable.
@@ -157,9 +160,9 @@ class Ranksanity(Choice):
 
 class Vehiclesanity(Toggle):
     """
-    Adds locations for finding each vehicle in the game (Golf Carts, Go-Karts, etc.)
+    Adds locations for finding each vehicle in the game (Golf Carts, Go-Karts, etc.) Respects the Removed Levels option.
     If the vehicle can be entered, the location will be checked by getting in the vehicle.
-    Otherwise, simply getting near the vehicle will check its location.
+    Otherwise, having the vehicle onscreen will check its location.
 
     Adds 15 locations.
     """
@@ -191,6 +194,7 @@ class WeaponUnlocks(Toggle):
     """
     Start only being able to pick up and use the weapon of your starting Sawian.
     The rest turn into items in the Multiworld.
+    *Note: Logic does not account for this.*
 
     Adds 34 items.
     """

@@ -44,12 +44,20 @@ class GunsawWorld(World):
     def generate_early(self):
         self.interpret_slot_data(None)
 
-        starting_level_name = level_type_to_name[self.options.StartingMission.value]
-        if starting_level_name.removesuffix(" Unlock") in self.options.RemovedLevels.value:
+        # these two RemovedLevels checks account for over 75% of fuzzer ignores in my testing
+        given_level_name = level_type_to_name[self.options.GivenLevel.value]
+        if given_level_name.removesuffix(" Unlock") in self.options.RemovedLevels.value:
             raise OptionError(f"""
                 ----- Gunsaw -----
                 {self.multiworld.player_name[self.player]} has their goal level set to a removed one!
                 Change the goal level or remove the goal level from the Removed Levels option!
+            """)
+        starting_level_name = level_type_to_name[self.options.StartingMission.value]
+        if starting_level_name.removesuffix(" Unlock") in self.options.RemovedLevels.value:
+            raise OptionError(f"""
+                ----- Gunsaw -----
+                {self.multiworld.player_name[self.player]} has their starting level set to a removed one!
+                Change the starting level or remove the starting level from the Removed Levels option!
                 """)
         self.multiworld.push_precollected(create_item(self, starting_level_name))
         self.multiworld.push_precollected(create_item(self, sawian_to_name[self.options.StartingSawian.value]))
