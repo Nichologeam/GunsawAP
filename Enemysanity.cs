@@ -39,7 +39,7 @@ class EnemysanityBodyDeathPatch
         {"campaign3_Level/BaseEnemy (3)", 51623027}, // Box Check - First Hallway Experiment 1
         {"campaign3_Level/BaseEnemy (4)", 51623028}, // Box Check - First Hallway Experiment 2
         {"campaign3_Level/OrangeEnemy", 51623029}, // Box Check - First Hallway Orange 2
-        {"campaign3_Level/OrangeEnemy (1)", 51623030}, // Box Check - First Hallway Orange 3
+        {"campaign3_OrangeEnemy (1)", 51623030}, // Box Check - First Hallway Orange 3
         {"campaign3_Level/BaseEnemy (6)", 51623031}, // Box Check - Second Hallway Experiment
         {"campaign3_Level/BaseEnemy (7)", 51623032}, // Box Check - Third Hallway Experiment 1
         {"campaign3_Level/BaseEnemy (8)", 51623033}, // Box Check - Third Hallway Experiment 2
