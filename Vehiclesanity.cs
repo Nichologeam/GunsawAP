@@ -71,7 +71,7 @@ class VehiclesanityEnterPatch
             switch (SceneManager.GetActiveScene().name)
             {
                 case "actualLevel1":
-                    if (GameManager.main.IsOnscreen(new Vector2(-180, -40)))
+                    if (GameManager.main.IsOnscreen(new Vector2(-20, 5)))
                     {
                         APClientClass.ChecksToSend.Add(51623453); // Lock Break - Starting Area Golf Cart
                     }
