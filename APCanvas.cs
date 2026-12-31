@@ -47,6 +47,8 @@ public class APCanvas : MonoBehaviour
     private static GameObject TextClient;
     private static ScrollRect TextScroll;
     private static TMP_Text TextClientFeed;
+    private static TMP_InputField TextClientChat;
+    private static Button TextClientSendButton;
     private static bool HintProcessing;
     private static Queue<string> TextQueue = new Queue<string>();
     private static Queue<string> ItemQueue = new Queue<string>();
@@ -86,6 +88,9 @@ public class APCanvas : MonoBehaviour
         TextClient = GameObject.Find("APCanvas(Clone)/APCanvas/Text Client");
         TextScroll = TextClient.transform.Find("Text Feed").GetComponent<ScrollRect>();
         TextClientFeed = TextClient.transform.Find("Text Feed/Viewport/Content").gameObject.GetComponent<TMP_Text>();
+        TextClientChat = TextClient.transform.Find("Message Input").GetComponent<TMP_InputField>();
+        TextClientSendButton = TextClient.transform.Find("Send Message Button").GetComponent<Button>();
+        TextClientSendButton.onClick.AddListener(() => SendChatMessage());
         versionTag.text = $"Client: {Startup.GunsawAPVersion}";
         StartCoroutine(CycleAPColors());
         TextClientFeed.text = "";
@@ -592,6 +597,18 @@ public class APCanvas : MonoBehaviour
     {
         TextClientFeed.text = TextClientFeed.text + message + "\n";
         ThreadingHelper.Instance!.StartSyncInvoke(() => TextScroll.verticalNormalizedPosition = 0);
+    }
+    private void SendChatMessage()
+    {
+        if (APClientClass.IsConnected())
+        {
+            APClientClass.session.Say(TextClientChat.text);
+            TextClientChat.text = "";
+        }
+        else
+        {
+            EnqueueArchipelagoNotification("Connect to a server to chat!", 0); // should never happen, since the UI isn't there when not connected
+        }
     }
     public static string ItemDataToPriorityColor(ItemFlags flags)
     {
