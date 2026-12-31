@@ -459,6 +459,7 @@ class EnemysanityBodyDeathPatch
         if (!__instance.isPlayer && !__instance.wasAlly)
         {
             string enemyName = __instance.transform.parent.gameObject.name;
+            if (enemyName.Contains("(Clone)")) return; // safeguard against spawned enemies
             string enemyParent;
             try
             {

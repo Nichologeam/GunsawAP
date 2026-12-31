@@ -215,7 +215,7 @@ class TrapWeights(ItemWeights):
     Weights of each trap item. To disable all trap items, see the previous option.
     """
     display_name = "Trap Item Weights"
-    valid_keys = ["Sleep Trap", "Butterfingers Trap", "Abomination Trap"]
+    valid_keys = ["K/O Trap", "Butterfingers Trap", "Abomination Trap", "Tiny Trap"]
     default = {item: 50 for item in valid_keys}
 
 @dataclass

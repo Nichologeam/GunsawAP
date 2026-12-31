@@ -176,9 +176,10 @@ filler_items = { # placeholder names
 }
 
 trap_items = {
-    "Sleep Trap": ItemData(51623250, ItemClassification.trap), # set health of current character to 1. K/O's immediately, out for a short time
+    "K/O Trap": ItemData(51623250, ItemClassification.trap), # set health of current character to 1. K/O's immediately, out for a short time
     "Butterfingers Trap": ItemData(51623251, ItemClassification.trap), # drop currently held weapon
-    "Abomination Trap": ItemData(51623252, ItemClassification.trap) # become the abomination (might not be possible due to technical limits)
+    "Abomination Trap": ItemData(51623252, ItemClassification.trap), # become the abomination (might not be possible due to technical limits)
+    "Tiny Trap": ItemData(51623253, ItemClassification.trap) # shrinks the player and cuts their health and stamina to 1/3rd
 }
 
 junk_weights = {

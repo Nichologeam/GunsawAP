@@ -26,6 +26,7 @@ public class Startup : BaseUnityPlugin
         Logger.LogInfo($"GunsawAP {GunsawAPVersion} loaded sucessfully!");
         Handler = new GameObject("Archipelago Handler");
         DontDestroyOnLoad(Handler);
+        Handler.AddComponent<TrapHandler>();
         apassets = AssetBundle.LoadFromFile(Path.Combine(BepInEx.Paths.PluginPath, "GunsawAP", "apassets"));
         var UI = Instantiate(apassets.LoadAsset<GameObject>("APCanvas"));
         DontDestroyOnLoad(UI);
