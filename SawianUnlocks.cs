@@ -54,6 +54,7 @@ public class SawianUnlocks : MonoBehaviour
                     PlayerPrefs.SetInt("charUnlocked" + i, UnlockedSawians[i]);
                 }
             }
+            PlayerPrefs.Save();
             prefsUpdateTimer = 10f;
         }
     }
