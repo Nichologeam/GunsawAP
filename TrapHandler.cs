@@ -7,6 +7,7 @@ public class TrapHandler : MonoBehaviour
 {
     public static ArchipelagoSession Client;
     public static TrapHandler instance;
+    private static BodyScript tinyBody;
     private bool CanTrapsActivate()
     {
         return APCanvas.InGame && PlayerScript.player.bodyScript != null;
@@ -54,11 +55,11 @@ public class TrapHandler : MonoBehaviour
             case "Tiny Trap":
                 if (CanTrapsActivate())
                 {
-                    BodyScript body = PlayerScript.player.bodyScript;
-                    body.UpdateScale(0.5f, false);
-                    body.health /= 3f;
-                    body.maxHealth /= 3f;
-                    body.stamina /= 3f;
+                    tinyBody = PlayerScript.player.bodyScript;
+                    tinyBody.UpdateScale(0.5f, false);
+                    tinyBody.health /= 3f;
+                    tinyBody.maxHealth /= 3f;
+                    tinyBody.stamina /= 3f;
                     Invoke("Unshrink", 20); // lasts 20 seconds
                 }
                 break;
@@ -70,13 +71,12 @@ public class TrapHandler : MonoBehaviour
     }
     private void Unshrink()
     {
-        if (CanTrapsActivate())
+        if (CanTrapsActivate() && tinyBody != null) // if tinyBody is null, the player has died and switched bodies while tiny
         {
-            BodyScript body = PlayerScript.player.bodyScript;
-            body.UpdateScale(2f, false);
-            body.health *= 3f;
-            body.maxHealth *= 3f;
-            body.stamina *= 3f;
+            tinyBody.UpdateScale(2f, false);
+            tinyBody.health *= 3f;
+            tinyBody.maxHealth *= 3f;
+            tinyBody.stamina *= 3f;
         }
     }
 }
