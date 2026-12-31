@@ -3,28 +3,133 @@ import math
 
 from typing import TYPE_CHECKING
 from BaseClasses import CollectionState
-from rule_builder.rules import Rule, CanReachLocation, CanReachRegion, Has, HasAny, OptionFilter
+from rule_builder.rules import Rule, HasAll, True_
 
 if TYPE_CHECKING:
     from . import GunsawWorld
 
 def set_rules(world: "GunsawWorld"):
     options = world.options
-    
-    world.set_completion_rule(CanReachRegion("Acid Plant"))
-    return
-    if options.GoalRequirement == 1: # Reach Depth: requires reaching the specified depth
-        world.set_completion_rule(CanReachLocation(f"Depth Milestone - {options.GoalDepth.value}m"))
-    elif options.GoalRequirement == 2: # Escape Overgrown Depths: requires reaching the end of OD
-        world.set_completion_rule(CanReachLocation("Depth Milestone - 1500m"))
-    elif options.GoalRequirement == 3: # Defeat Elder Thornback: requires killing an elder
-        world.set_completion_rule(CanReachLocation("Elder Thornback Defeated!"))
-    elif options.GoalRequirement == 4: # Complete the Ascent: requires completing CRIMSON ASCENT
-        world.set_completion_rule(CanReachRegion("CRIMSON ASCENT"))
-    elif options.GoalRequirement == 5: # Escape Containment: requires completing CRIMSON ASCENT with a firearm and ammo + enough INT to craft them
-        world.set_completion_rule(CanReachRegion("CRIMSON ASCENT"))
-    elif options.GoalRequirement == 6: # M.E.R.C.: requires completing CRIMSON ASCENT with the M.E.R.C. scarf + enough INT to craft it
-        world.set_completion_rule(CanReachRegion("CRIMSON ASCENT"))
+    ALL_SAWIANS = {
+        "Sawian - Experiment",
+        "Sawian - Orange",
+        "Sawian - Milky",
+        "Sawian - Leapy",
+        "Sawian - Chompy",
+        "Sawian - Roza",
+        "Sawian - Voyager",
+        "Sawian - Baron",
+        "Sawian - Chik",
+        "Sawian - Crystal",
+        "Sawian - Velvet",
+        "Sawian - Icke",
+        "Sawian - Shelly",
+        "Sawian - Dune"
+    }
+    given_level_to_name = {
+        1: "Basic Training",
+        2: "Lock Break",
+        3: "Box Check",
+        4: "Green Skies",
+        5: "Zigzag",
+        6: "Downdrops",
+        7: "Crush Forces",
+        8: "Mount Basins",
+        9: "Blue Sewers",
+        10: "Weird Technology",
+        11: "Foggy Whites",
+        12: "Rooftops",
+        13: "Vanished Forts",
+        14: "Acid Plant",
+        15: "Trash Containment",
+        16: "Belt Dropdown"
+    }
+
+    match options.GoalRequirement.value:
+        case 1: # Complete Given Level
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "D"))
+        case 2: # Perfect Given Level
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "U"))
+        case 3: # Brutal Given Level
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "X"))
+        case 4: # Complete Given Level With All
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "D") & HasAll(ALL_SAWIANS))
+        case 5: # Perfect Given Level With All
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "U") & HasAll(ALL_SAWIANS))
+        case 6: # Brutal Given Level With All
+            world.set_completion_rule(CanGetRank(given_level_to_name[options.GivenLevel.value], "X") & HasAll(ALL_SAWIANS))
+        case 7: # Complete Main Levels
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
+                    rule = rule & CanGetRank(level, "D")
+            world.set_completion_rule(rule)
+        case 8: # Perfect Main Levels
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
+                    rule = rule & CanGetRank(level, "U")
+            world.set_completion_rule(rule)
+        case 9: # Brutal Main Levels
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
+                    rule = rule & CanGetRank(level, "X")
+            world.set_completion_rule(rule)
+        case 10: # Complete Main Levels With All
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
+                    rule = rule & CanGetRank(level, "D")
+            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+        case 11: # Perfect Main Levels With All
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
+                    rule = rule & CanGetRank(level, "U")
+            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+        case 12: # Brutal Main Levels With All
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value and level not in ("Trash Containment", "Belt Dropdown"):
+                    rule = rule & CanGetRank(level, "X")
+            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+        case 13: # Complete All Levels
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value:
+                    rule = rule & CanGetRank(level, "D")
+            world.set_completion_rule(rule)
+        case 14: # Perfect All Levels
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value:
+                    rule = rule & CanGetRank(level, "U")
+            world.set_completion_rule(rule)
+        case 15: # Brutal All Levels
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value:
+                    rule = rule & CanGetRank(level, "X")
+            world.set_completion_rule(rule)
+        case 16: # Complete All Levels With All
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value:
+                    rule = rule & CanGetRank(level, "D")
+            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+        case 17: # Perfect All Levels With All
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value:
+                    rule = rule & CanGetRank(level, "U")
+            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
+        case 18: # Brutal All Levels With All
+            rule = True_()
+            for level in given_level_to_name.values():
+                if level not in options.RemovedLevels.value:
+                    rule = rule & CanGetRank(level, "X")
+            world.set_completion_rule(rule & HasAll(ALL_SAWIANS))
 
 LEVEL_ENEMIES = {
     "Basic Training": {
@@ -230,6 +335,25 @@ LEVEL_ENEMIES = {
     }
 }
 
+LEVEL_EXITS = {
+    "Basic Training": "BT Exit",
+    "Lock Break": "LB Exit",
+    "Box Check": "BC Exit",
+    "Green Skies": "GS Exit",
+    "Zigzag": "Z Exit",
+    "Downdrops": "DD Exit",
+    "Crush Forces": "CF Exit",
+    "Mount Basins": "MB Exit",
+    "Blue Sewers": "BS Exit",
+    "Weird Technology": "WT Exit",
+    "Foggy Whites": "FW Exit",
+    "Rooftops": "R Exit",
+    "Vanished Forts": "VF Exit",
+    "Acid Plant": "AP Exit",
+    "Trash Containment": "TC Exit",
+    "Belt Dropdown": "BD Exit"
+}
+
 RANK_REQUIREMENTS = {
     "D": 0.00,
     "C": 0.75,
@@ -247,6 +371,7 @@ class CanGetRank(Rule["GunsawWorld"], game="Gunsaw"):
 
     def _instantiate(self, world: "GunsawWorld") -> Rule.Resolved:
         enemies = tuple(LEVEL_ENEMIES[self.level].items())
+        exit_region = LEVEL_EXITS[self.level]
 
         total_enemies = sum(count for _, count in enemies)
         required_enemies = math.ceil(
@@ -257,6 +382,7 @@ class CanGetRank(Rule["GunsawWorld"], game="Gunsaw"):
             enemies,
             required_enemies,
             self.rank,
+            exit_region,
             player=world.player
         )
 
@@ -264,8 +390,12 @@ class CanGetRank(Rule["GunsawWorld"], game="Gunsaw"):
         enemies: tuple
         required_enemies: int
         rank: str
+        exit_region: str
 
         def _evaluate(self, state: CollectionState) -> bool:
+            if not state.can_reach_region(self.exit_region, self.player): # can't reach the level's exit
+                return False
+
             reachable_enemies = sum(
                 count
                 for region_name, count in self.enemies
@@ -281,7 +411,11 @@ class CanGetRank(Rule["GunsawWorld"], game="Gunsaw"):
             return True
 
         def region_dependencies(self) -> dict[str, set[int]]:
-            return {
+            dependencies = {
                 region_name: {id(self)}
                 for region_name, _ in self.enemies
             }
+
+            dependencies.setdefault(self.exit_region, set()).add(id(self))
+
+            return dependencies
