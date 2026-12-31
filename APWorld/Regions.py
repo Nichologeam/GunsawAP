@@ -24,7 +24,7 @@ def create_regions(world: "GunsawWorld"):
         # Continuing rightward. Upward exit will be down below
         btWeapons = create_region_and_connect(world, "BT Weapons Tutorial", "BT Combat Tutorial -> BT Weapons Tutorial", btCombat)
         btDeath = create_region_and_connect(world, "BT Death Tutorial", "BT Weapons Tutorial -> BT Death Tutorial", btWeapons)
-        btSwap = create_region_and_connect(world, "BT Swap Tutorial", "BT Death Tutorial -> BT Swap Tutorial", btDeath, Has("Progressive Swap Charge"))
+        btSwap = create_region_and_connect(world, "BT Swap Tutorial", "BT Death Tutorial -> BT Swap Tutorial", btDeath, HasAll("Progressive Swap Charge", "Sawian - Experiment"))
         btSwimming = create_region_and_connect(world, "BT Swimming Tutorial", "BT Swap Tutorial -> BT Swimming Tutorial", btSwap)
         btLevitation = create_region_and_connect(world, "BT Telekinesis Tutorial", "BT Swimming Tutorial -> BT Telekinesis Tutorial", btSwimming)
         btLadder = create_region_and_connect(world, "BT Ladder", "BT Telekinesis Tutorial -> BT Ladder", btLevitation, Has("Telekinesis"))
