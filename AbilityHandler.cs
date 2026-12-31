@@ -37,3 +37,14 @@ class SlowmodePatch
         }
     }
 }
+
+[HarmonyPatch(typeof(GameManager), "Start")]
+// Restricts swap count to amount of Progressive Swap Charge items received
+class MaxSwapsPatch
+{
+    public static int maxSwaps = 0;
+    static void Postfix(GameManager __instance)
+    {
+        __instance.swapAmount = maxSwaps;
+    }
+}

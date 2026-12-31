@@ -76,6 +76,7 @@ public class APClientClass
         UnlockedLevels.Clear();
         LevitatorPatch.hasLevitator = false;
         SlowmodePatch.hasSlowmode = false;
+        MaxSwapsPatch.maxSwaps = 0;
         foreach (int key in SawianUnlocks.UnlockedSawians.Keys.ToList())
         {
             SawianUnlocks.UnlockedSawians[key] = 0;
@@ -264,6 +265,9 @@ public class APClientClass
             {
                 switch (item.ItemName) // then put everything else in a switch statement to make it cleaner
                 {
+                    case "Progressive Swap Charge":
+                        MaxSwapsPatch.maxSwaps++;
+                        break;
                     case "Extra Swap Charge":
                         if (GameManager.main) GameManager.main.swapAmount++; // TODO: don't let this go above maximum amount of "Progressive Swap Charge" items received
                         break;
