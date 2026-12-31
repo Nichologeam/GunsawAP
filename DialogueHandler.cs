@@ -5,7 +5,7 @@ using UnityEngine.UIElements.Collections;
 
 namespace GunsawAP;
 
-public class DialogueHander : MonoBehaviour
+public class DialogueHandler : MonoBehaviour
 {
     public static Chatter currentChatter;
     public static void PlayerSay(string message)
@@ -46,7 +46,7 @@ class SwitchCharacterDialogueCreator
         GameObject head = PlayerScript.player.bodyScript.gameObject.transform.Find("Limbs/Head").gameObject;
         Chatter chatter = head.AddComponent<Chatter>();
         chatter.TextPrefab = SpeciesToTextPrefab.Get(PlayerScript.player.bodyScript.speciesName);
-        DialogueHander.currentChatter = chatter;
+        DialogueHandler.currentChatter = chatter;
     }
 }
 
