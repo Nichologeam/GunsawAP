@@ -71,7 +71,7 @@ sawian_to_weapon = {
     4: "Weapon - Derringer",
     5: "Weapon - Machine pistol",
     6: "Weapon - Light pistol",
-    7: "Weapon - Governor",
+    7: "Weapon - Govenor",
     8: "Weapon - Sawed Off",
     9: "Weapon - Mini SMG",
     10: "Weapon - Sawed Off",
