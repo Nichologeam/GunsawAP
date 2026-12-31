@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GunsawAP;
 
@@ -234,7 +235,12 @@ public class APClientClass
                         SawianUnlocks.UnlockedSawians[13] = 1;
                         break;
                 }
+                SawianUnlocks.UpdatePlayerPrefs(true);
                 SawianUnlocks.SetSwapability();
+                if (SceneManager.GetActiveScene().name == "LevelSelect") // main menu
+                {
+                    SawianSelectionPatch.Postfix(GameObject.Find("Canvas").GetComponent<MainMenuManager>());
+                }
                 processed = true;
             }
             if (item.ItemName.EndsWith(" ammo"))
@@ -327,7 +333,7 @@ public class APClientClass
             APCanvas.ShowMainGUI = false; // default false
         }
         APCanvas.UpdateGUIDescriptions();
-        SawianUnlocks.UpdatePlayerPrefs();
+        SawianUnlocks.UpdatePlayerPrefs(false);
         VehiclesanityEnterPatch.CheckForVehicles();
         if (session is null) return;
         if (session?.Socket is null || !session.Socket.Connected) return;
