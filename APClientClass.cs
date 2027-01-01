@@ -5,6 +5,7 @@ using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using BepInEx;
 using HarmonyLib;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -28,6 +29,7 @@ public class APClientClass
     public static List<string> UnlockedWeapons = new List<string>();
     public static int selectedGoal;
     public static int goalLevel = -1;
+    public static List<string> removedLevels = new List<string>();
     public static bool enemysanity = false;
     public static bool weaponUnlocks = false;
 
@@ -75,6 +77,7 @@ public class APClientClass
         goalLevel = -1;
         enemysanity = false;
         UnlockedLevels.Clear();
+        GoalHandler.OnDisconnect();
         LevitatorPatch.hasLevitator = false;
         SlowmodePatch.hasSlowmode = false;
         MaxSwapsPatch.maxSwaps = 0;
@@ -116,6 +119,10 @@ public class APClientClass
             {
                 weaponUnlocks = Convert.ToBoolean(weapon);
             }
+            if (slotdata.TryGetValue("RemovedLevels", out var removed))
+            {
+                removedLevels = JArray.FromObject(removed).ToObject<List<string>>()!;
+            }
             if (slotdata.TryGetValue("APWorldVersion", out object serverVersion))
             {
                 serverVersion = Convert.ToString(serverVersion);
@@ -131,6 +138,7 @@ public class APClientClass
                 }
             }
         }
+        GoalHandler.OnConnect();
         APCanvas.instance.StartCoroutine(NewConnectionCountdown()); // i need StartCoroutine, so i'll use APCanvas just because it is guarenteed to exist
     }
 

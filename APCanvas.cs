@@ -477,6 +477,12 @@ public class APCanvas : MonoBehaviour
                     case RoomUpdatePacket update:
                         PrintRoomUpdate(update);
                         break;
+                    case RetrievedPacket retrieved:
+                        if (retrieved.Data.Keys.Contains($"Gunsaw{Client.Players.ActivePlayer.Slot}_GoalProgress"))
+                        {
+                            GoalHandler.UpdateGoalFromPreviousSession(retrieved.Data[$"Gunsaw{Client.Players.ActivePlayer.Slot}_GoalProgress"]);
+                        }
+                        break;
                 }
             };
         }
