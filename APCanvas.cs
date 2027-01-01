@@ -187,130 +187,157 @@ public class APCanvas : MonoBehaviour
             case 1:
                 Status.text =
                 $"""
-                Goal: Complete level {APClientClass.goalLevel}
+                Goal: Complete {GoalHandler.GivenLevelReadableName}
                 """;
                 break;
             case 2:
                 Status.text =
                 $"""
-                Goal: U-rank level {APClientClass.goalLevel}
+                Goal: U-rank {GoalHandler.GivenLevelReadableName}
                 """;
                 break;
             case 3:
                 Status.text =
                 $"""
-                Goal: X-rank level {APClientClass.goalLevel}
+                Goal: X-rank {GoalHandler.GivenLevelReadableName}
                 """;
                 break;
             case 4:
+                int completions4 = GoalHandler.CompletedLevelsAllSawians[GoalHandler.GivenLevelReadableName].Where(x => x == true).Count();
+                int saws4 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: Complete level {APClientClass.goalLevel}
-                Sawians: 0/14
+                Goal: Complete {GoalHandler.GivenLevelReadableName} with All Sawians
+                Sawians: {saws4}/14
+                Completed: {completions4}
                 """;
                 break;
             case 5:
+                int completions5 = GoalHandler.CompletedLevelsAllSawians[GoalHandler.GivenLevelReadableName].Where(x => x == true).Count();
+                int saws5 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: U-rank level {APClientClass.goalLevel}
-                Sawians: 0/14
+                Goal: U-rank {GoalHandler.GivenLevelReadableName} with All Sawians
+                Sawians: {saws5}/14
+                Completed: {completions5}
                 """;
                 break;
             case 6:
+                int completions6 = GoalHandler.CompletedLevelsAllSawians[GoalHandler.GivenLevelReadableName].Where(x => x == true).Count();
+                int saws6 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: X-rank level {APClientClass.goalLevel}
-                Sawians: 0/14
+                Goal: X-rank {GoalHandler.GivenLevelReadableName} with All Sawians
+                Sawians: {saws6}/14
+                Completed: {completions6}
                 """;
                 break;
             case 7:
+                int completions7 = GoalHandler.CompletedLevelsSingle.Where(x => x.Value == true).Count();
                 Status.text =
                 $"""
                 Goal: Complete levels 1-14
-                Completed: 0
+                Completed: {completions7}
                 """;
                 break;
             case 8:
+                int completions8 = GoalHandler.CompletedLevelsSingle.Where(x => x.Value == true).Count();
                 Status.text =
                 $"""
                 Goal: U-rank levels 1-14
-                Completed: 0
+                Completed: {completions8}
                 """;
                 break;
             case 9:
+                int completions9 = GoalHandler.CompletedLevelsSingle.Where(x => x.Value == true).Count();
                 Status.text =
                 $"""
                 Goal: X-rank levels 1-14
-                Completed: 0
+                Completed: {completions9}
                 """;
                 break;
             case 10:
+                int completions10 = GoalHandler.CompletedLevelsAllSawians.Where(x => x.Value.All(x => x == true)).Count();
+                int saws10 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: Complete levels 1-14
-                Sawians: 0/14
-                Completed: 0
+                Goal: Complete levels 1-14 with All Sawians
+                Sawians: {saws10}/14
+                Completed: {completions10}
                 """;
                 break;
             case 11:
+                int completions11 = GoalHandler.CompletedLevelsAllSawians.Where(x => x.Value.All(x => x == true)).Count();
+                int saws11 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: U-rank levels 1-14
-                Sawians: 0/14
-                Completed: 0
+                Goal: U-rank levels 1-14 with All Sawians
+                Sawians: {saws11}/14
+                Completed: {completions11}
                 """;
                 break;
             case 12:
+                int completions12 = GoalHandler.CompletedLevelsAllSawians.Where(x => x.Value.All(x => x == true)).Count();
+                int saws12 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: X-rank levels 1-14
-                Sawians: 0/14
-                Completed: 0
+                Goal: X-rank levels 1-14 with All Sawians
+                Sawians: {saws12}/14
+                Completed: {completions12}
                 """;
                 break;
             case 13:
+                int completions13 = GoalHandler.CompletedLevelsSingle.Where(x => x.Value == true).Count();
                 Status.text =
                 $"""
                 Goal: Complete levels 1-16
-                Completed: 0
+                Completed: {completions13}
                 """;
                 break;
             case 14:
+                int completions14 = GoalHandler.CompletedLevelsSingle.Where(x => x.Value == true).Count();
                 Status.text =
                 $"""
                 Goal: U-rank levels 1-16
-                Completed: 0
+                Completed: {completions14}
                 """;
                 break;
             case 15:
+                int completions15 = GoalHandler.CompletedLevelsSingle.Where(x => x.Value == true).Count();
                 Status.text =
                 $"""
                 Goal: X-rank levels 1-16
-                Completed: 0
+                Completed: {completions15}
                 """;
                 break;
             case 16:
+                int completions16 = GoalHandler.CompletedLevelsAllSawians.Where(x => x.Value.All(x => x == true)).Count();
+                int saws16 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: Complete levels 1-16
-                Sawians: 0/14
-                Completed: 0
+                Goal: Complete levels 1-16 with All Sawians
+                Sawians: {saws16}/14
+                Completed: {completions16}
                 """;
                 break;
             case 17:
+                int completions17 = GoalHandler.CompletedLevelsAllSawians.Where(x => x.Value.All(x => x == true)).Count();
+                int saws17 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: U-rank levels 1-16
-                Sawians: 0/14
-                Completed: 0
+                Goal: U-rank levels 1-16 with All Sawians
+                Sawians: {saws17}/14
+                Completed: {completions17}
                 """;
                 break;
             case 18:
+                int completions18 = GoalHandler.CompletedLevelsAllSawians.Where(x => x.Value.All(x => x == true)).Count();
+                int saws18 = SawianUnlocks.UnlockedSawians.Where(x => x.Value == 1).Count();
                 Status.text =
                 $"""
-                Goal: X-rank levels 1-16
-                Sawians: 0/14
-                Completed: 0
+                Goal: X-rank levels 1-16 with All Sawians
+                Sawians: {saws18}/14
+                Completed: {completions18}
                 """;
                 break;
             default:
