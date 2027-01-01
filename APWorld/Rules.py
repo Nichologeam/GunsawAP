@@ -406,7 +406,8 @@ class CanGetRank(Rule["GunsawWorld"], game="Gunsaw"):
                 return False
 
             if self.rank in ("U", "X"):
-                return state.has("Progressive Swap Charge", self.player)
+                required_swaps = 2 if self.exit_region == "BT Exit" else 1 # Basic Training
+                return state.has("Progressive Swap Charge", self.player, required_swaps)
 
             return True
 
