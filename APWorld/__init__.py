@@ -95,7 +95,7 @@ class GunsawWorld(World):
             "Vehiclesanity":       self.options.Vehiclesanity.value,
             "StartingSawian":      self.options.StartingSawian.value,
             "WeaponUnlocks":       self.options.WeaponUnlocks.value,
-            "APWorldVersion":      "v0.0.1",
+            "APWorldVersion":      "v0.1.0",
 
             "Seed": self.multiworld.seed_name,
             "Slot": self.multiworld.player_name[self.player],
@@ -103,7 +103,7 @@ class GunsawWorld(World):
         }
         return slot_data
 
-    def extend_hint_information(self, hint_data: Dict[int, Dict[int, str]]):
+    #def extend_hint_information(self, hint_data: Dict[int, Dict[int, str]]):
         hint_data[self.player] = {
             22318050: "Overgrown Depths"
         }

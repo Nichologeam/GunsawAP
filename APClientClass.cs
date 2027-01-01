@@ -99,6 +99,26 @@ public class APClientClass
         APCanvas.instance.Subscribe();
         if (slotdata != null && session != null)
         {
+            if (slotdata.TryGetValue("APWorldVersion", out object serverVer))
+            {
+                string serverVersion = Convert.ToString(serverVer);
+                APCanvas.versionTag.text =
+                    $"""
+                    Client: {Startup.GunsawAPVersion}
+                    Server APWorld: {serverVersion}
+                    """;
+                if (!Startup.CompatableAPWorldVersions.Contains(serverVersion))
+                {
+                    Startup.Logger.LogWarning($"Server/Client Version Incompatability! Client: {Startup.GunsawAPVersion}, Server: {serverVersion}!");
+                    APCanvas.EnqueueArchipelagoNotification($"Server/Client Version Incompatability! Force disconnecting to prevent issues!\nClient: {Startup.GunsawAPVersion}, Server: {serverVersion}!", 3);
+                    Disconnect();
+                }
+                else if (serverVersion != Startup.GunsawAPVersion)
+                {
+                    Startup.Logger.LogWarning($"Server/Client Version Incompatability! Client: {Startup.GunsawAPVersion}, Server: {serverVersion}!");
+                    APCanvas.EnqueueArchipelagoNotification($"Server/Client Version Mismatch!\nThese versions should be compatable, but issues may occur. It is recommended to switch to the server's version.\nClient: {Startup.GunsawAPVersion}, Server: {serverVersion}!", 0);
+                }
+            }
             if (slotdata.TryGetValue("Goal", out var goal))
             {
                 int goalnum = Convert.ToInt32(goal);
@@ -122,20 +142,6 @@ public class APClientClass
             if (slotdata.TryGetValue("RemovedLevels", out var removed))
             {
                 removedLevels = JArray.FromObject(removed).ToObject<List<string>>()!;
-            }
-            if (slotdata.TryGetValue("APWorldVersion", out object serverVersion))
-            {
-                serverVersion = Convert.ToString(serverVersion);
-                APCanvas.versionTag.text =
-                    $"""
-                    Client: {Startup.GunsawAPVersion}
-                    Server APWorld: {serverVersion}
-                    """;
-                if (!serverVersion.Equals(Startup.GunsawAPVersion))
-                {
-                    Startup.Logger.LogWarning($"Server/Client Version Mismatch! Client: {Startup.GunsawAPVersion}, Server: {serverVersion}!");
-                    APCanvas.EnqueueArchipelagoNotification($"Server/Client Version Mismatch! Client: {Startup.GunsawAPVersion}, Server: {serverVersion}!", 0);
-                }
             }
         }
         GoalHandler.OnConnect();

@@ -10,11 +10,12 @@ using UnityEngine.UI;
 
 namespace GunsawAP;
 
-[BepInPlugin("nichologeam.gunsawAP", "GunsawAP", "0.0.1")]
+[BepInPlugin("nichologeam.gunsawAP", "GunsawAP", "0.1.0")]
 public class Startup : BaseUnityPlugin
 {
     internal static new ManualLogSource Logger;
-    public static string GunsawAPVersion = "v0.0.1";
+    public static string GunsawAPVersion = "v0.1.0";
+    public static string[] CompatableAPWorldVersions = ["v0.1.0"];
     public static AssetBundle apassets;
     private static Harmony apHarmony;
     private static bool settingsExtended = false;
